@@ -1,0 +1,245 @@
+{
+  "_instrucciones": "Edite este archivo para cambiar los autos. Cada auto tiene un id único (sin espacios), sus datos, enVenta (true/false), precio y una lista de fotos. Para agregar una foto real, copie el archivo a la carpeta img/ y agregue {\"src\": \"img/nombre.jpg\", \"titulo\": \"...\"}. Cambie datosDeEjemplo a false cuando los datos sean reales.",
+  "autos": [
+    {
+      "id": "mustang-1967",
+      "marca": "Ford",
+      "modelo": "Mustang Fastback",
+      "anio": 1967,
+      "color": "Rojo Candy Apple",
+      "motor": "V8 289 ci",
+      "transmision": "Manual de 4 velocidades",
+      "kilometraje": "68,400 mi",
+      "enVenta": true,
+      "precio": "$85,000 USD",
+      "descripcion": "Restauración completa con pintura original de fábrica e interior en piel negra. Documentación de servicio desde 1998.",
+      "fotos": [
+        {
+          "src": "img/mustang-1967-perfil.svg",
+          "titulo": "Perfil en estudio"
+        },
+        {
+          "src": "img/mustang-1967-atardecer.svg",
+          "titulo": "Al atardecer"
+        },
+        {
+          "src": "img/mustang-1967-frente.svg",
+          "titulo": "Detalle frontal"
+        },
+        {
+          "src": "img/mustang-1967-rin.svg",
+          "titulo": "Rin y llanta"
+        },
+        {
+          "src": "img/mustang-1967-noche.svg",
+          "titulo": "Sesión nocturna"
+        },
+        {
+          "src": "img/mustang-1967-dia.svg",
+          "titulo": "Exterior de día"
+        }
+      ],
+      "datosDeEjemplo": true
+    },
+    {
+      "id": "porsche-911-1989",
+      "marca": "Porsche",
+      "modelo": "911 Carrera 3.2",
+      "anio": 1989,
+      "color": "Blanco Grand Prix",
+      "motor": "Bóxer 6 cil. 3.2 L",
+      "transmision": "Manual G50 de 5 velocidades",
+      "kilometraje": "54,200 mi",
+      "enVenta": false,
+      "precio": "",
+      "descripcion": "Último año del Carrera 3.2. Conservado con manuales, llaves y herramientas originales.",
+      "fotos": [
+        {
+          "src": "img/porsche-911-1989-perfil.svg",
+          "titulo": "Perfil en estudio"
+        },
+        {
+          "src": "img/porsche-911-1989-atardecer.svg",
+          "titulo": "Al atardecer"
+        },
+        {
+          "src": "img/porsche-911-1989-frente.svg",
+          "titulo": "Detalle frontal"
+        },
+        {
+          "src": "img/porsche-911-1989-rin.svg",
+          "titulo": "Rin y llanta"
+        },
+        {
+          "src": "img/porsche-911-1989-noche.svg",
+          "titulo": "Sesión nocturna"
+        },
+        {
+          "src": "img/porsche-911-1989-dia.svg",
+          "titulo": "Exterior de día"
+        }
+      ],
+      "datosDeEjemplo": true
+    },
+    {
+      "id": "corvette-1974",
+      "marca": "Chevrolet",
+      "modelo": "Corvette Stingray C3",
+      "anio": 1974,
+      "color": "Azul Bright Blue",
+      "motor": "V8 350 ci",
+      "transmision": "Automática Turbo-Hydramatic",
+      "kilometraje": "41,900 mi",
+      "enVenta": true,
+      "precio": "$38,500 USD",
+      "descripcion": "Convertible con capota nueva, motor reconstruido y llantas de banda blanca.",
+      "fotos": [
+        {
+          "src": "img/corvette-1974-perfil.svg",
+          "titulo": "Perfil en estudio"
+        },
+        {
+          "src": "img/corvette-1974-atardecer.svg",
+          "titulo": "Al atardecer"
+        },
+        {
+          "src": "img/corvette-1974-frente.svg",
+          "titulo": "Detalle frontal"
+        },
+        {
+          "src": "img/corvette-1974-rin.svg",
+          "titulo": "Rin y llanta"
+        },
+        {
+          "src": "img/corvette-1974-noche.svg",
+          "titulo": "Sesión nocturna"
+        },
+        {
+          "src": "img/corvette-1974-dia.svg",
+          "titulo": "Exterior de día"
+        }
+      ],
+      "datosDeEjemplo": true
+    },
+    {
+      "id": "mercedes-280sl-1969",
+      "marca": "Mercedes-Benz",
+      "modelo": "280 SL Pagoda",
+      "anio": 1969,
+      "color": "Beige Marfil",
+      "motor": "6 cil. en línea 2.8 L",
+      "transmision": "Automática de 4 velocidades",
+      "kilometraje": "77,100 mi",
+      "enVenta": false,
+      "precio": "",
+      "descripcion": "Incluye techo rígido removible. Pieza central de la colección familiar.",
+      "fotos": [
+        {
+          "src": "img/mercedes-280sl-1969-perfil.svg",
+          "titulo": "Perfil en estudio"
+        },
+        {
+          "src": "img/mercedes-280sl-1969-atardecer.svg",
+          "titulo": "Al atardecer"
+        },
+        {
+          "src": "img/mercedes-280sl-1969-frente.svg",
+          "titulo": "Detalle frontal"
+        },
+        {
+          "src": "img/mercedes-280sl-1969-rin.svg",
+          "titulo": "Rin y llanta"
+        },
+        {
+          "src": "img/mercedes-280sl-1969-noche.svg",
+          "titulo": "Sesión nocturna"
+        },
+        {
+          "src": "img/mercedes-280sl-1969-dia.svg",
+          "titulo": "Exterior de día"
+        }
+      ],
+      "datosDeEjemplo": true
+    },
+    {
+      "id": "bronco-1976",
+      "marca": "Ford",
+      "modelo": "Bronco",
+      "anio": 1976,
+      "color": "Verde Glen",
+      "motor": "V8 302 ci",
+      "transmision": "Manual de 3 velocidades 4x4",
+      "kilometraje": "92,300 mi",
+      "enVenta": false,
+      "precio": "",
+      "descripcion": "Restauración tipo restomod con suspensión mejorada y frenos de disco.",
+      "fotos": [
+        {
+          "src": "img/bronco-1976-perfil.svg",
+          "titulo": "Perfil en estudio"
+        },
+        {
+          "src": "img/bronco-1976-atardecer.svg",
+          "titulo": "Al atardecer"
+        },
+        {
+          "src": "img/bronco-1976-frente.svg",
+          "titulo": "Detalle frontal"
+        },
+        {
+          "src": "img/bronco-1976-rin.svg",
+          "titulo": "Rin y llanta"
+        },
+        {
+          "src": "img/bronco-1976-noche.svg",
+          "titulo": "Sesión nocturna"
+        },
+        {
+          "src": "img/bronco-1976-dia.svg",
+          "titulo": "Exterior de día"
+        }
+      ],
+      "datosDeEjemplo": true
+    },
+    {
+      "id": "c10-1972",
+      "marca": "Chevrolet",
+      "modelo": "C10 Cheyenne",
+      "anio": 1972,
+      "color": "Turquesa Mariner",
+      "motor": "V8 350 ci",
+      "transmision": "Automática de 3 velocidades",
+      "kilometraje": "105,600 mi",
+      "enVenta": true,
+      "precio": "$42,000 USD",
+      "descripcion": "Caja corta con cama de madera, aire acondicionado de fábrica y rines Rally.",
+      "fotos": [
+        {
+          "src": "img/c10-1972-perfil.svg",
+          "titulo": "Perfil en estudio"
+        },
+        {
+          "src": "img/c10-1972-atardecer.svg",
+          "titulo": "Al atardecer"
+        },
+        {
+          "src": "img/c10-1972-frente.svg",
+          "titulo": "Detalle frontal"
+        },
+        {
+          "src": "img/c10-1972-rin.svg",
+          "titulo": "Rin y llanta"
+        },
+        {
+          "src": "img/c10-1972-noche.svg",
+          "titulo": "Sesión nocturna"
+        },
+        {
+          "src": "img/c10-1972-dia.svg",
+          "titulo": "Exterior de día"
+        }
+      ],
+      "datosDeEjemplo": true
+    }
+  ]
+}
