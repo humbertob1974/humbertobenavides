@@ -73,7 +73,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--red)
       <li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">github.com/settings/personal-access-tokens/new</a> con su cuenta de GitHub.</li>
       <li>Nombre: <b>Galería de autos</b>. Vencimiento: el máximo que permita.</li>
       <li>En <b>Repository access</b> elija <b>Only select repositories</b> y seleccione <b>humbertobenavides</b>.</li>
-      <li>En <b>Permissions → Repository permissions → Contents</b> elija <b>Read and write</b>.</li>
+      <li>En <b>Permissions</b> toque <b>Add permissions</b>, elija <b>Contents</b> y cambie <b>Read-only</b> por <b>Read and write</b>. Este es el paso que más se olvida.</li>
       <li>Toque <b>Generate token</b>, copie la llave y péguela aquí abajo.</li>
     </ol>
   </div>
@@ -141,7 +141,7 @@ const RAW='https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/'+BR+'/autos/';
 const enc=p=>p.split('/').map(encodeURIComponent).join('/');
 async function gh(path,opt={}){
   const r=await fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+path,{...opt,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+token,...(opt.body?{'Content-Type':'application/json'}:{})}});
-  if(r.status===401||r.status===403){const e=new Error('auth');e.code=r.status;throw e}
+  if(r.status===401||r.status===403){let m='';try{m=(await r.json()).message||''}catch(x){}const e=new Error(r.status===401?'auth':(/rate limit/i.test(m)?'rate':'perm'));e.gh=m;throw e}
   if(!r.ok&&r.status!==404){throw new Error('GitHub '+r.status)}
   return r.status===404?null:r.json();
 }
@@ -229,17 +229,20 @@ async function save(e){
 }
 async function delFile(src){try{const f=await gh('/contents/'+enc(src)+'?ref='+BR);if(f)await gh('/contents/'+enc(src),{method:'DELETE',body:JSON.stringify({message:'Quitar foto',sha:f.sha,branch:BR})})}catch(e){}}
 function fail(err){
-  if(err.message==='auth'){say('GitHub no aceptó la llave. Revise que tenga permiso Contents: Read and write sobre humbertobenavides, o cree una nueva.','err')}
+  if(err.message==='auth'){say('GitHub dice que la llave no existe o ya venció (Bad credentials). Revise que la copió completa, empezando con github_pat_, o cree una nueva.','err')}
+  else if(err.message==='perm'){say('La llave es válida pero no tiene permiso para guardar en su sitio. En GitHub edite la llave: en Repository access debe estar humbertobenavides, y en Permissions → Contents debe decir Read and write (no Read-only). Guarde y vuelva a intentar; no hace falta crear otra.'+(err.gh?' (GitHub: '+err.gh+')':''),'err')}
+  else if(err.message==='rate'){say('GitHub pidió esperar un momento por exceso de solicitudes. Intente de nuevo en unos minutos.','err')}
   else if(err.message==='img'){say('No se pudo leer una de las fotos. Pruebe exportarla como JPG.','err')}
   else say('No se pudo guardar: '+err.message+'. Intente de nuevo.','err');
 }
 async function start(){
   if(!token){show('vLogin');return}
   say('Cargando…');
-  try{data=await loadData();renderList();show('vList');say('')}
+  try{const u=await fetch('https://api.github.com/user',{headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+token}});if(u.status===401){const e=new Error('auth');throw e}
+    data=await loadData();renderList();show('vList');say('')}
   catch(err){if(err.message==='auth'){token='';try{localStorage.removeItem('autos-admin-token')}catch(e){}show('vLogin')}fail(err)}
 }
-$('fLogin').onsubmit=e=>{e.preventDefault();token=$('tok').value.trim();try{localStorage.setItem('autos-admin-token',token)}catch(e){}$('tok').value='';start()};
+$('fLogin').onsubmit=e=>{e.preventDefault();const v=$('tok').value.replace(/\s+/g,'');if(!/^(github_pat_|ghp_)/.test(v)){say('Eso no parece una llave de GitHub. La llave empieza con github_pat_ y es un texto largo; se muestra una sola vez al crearla.','err');return}token=v;try{localStorage.setItem('autos-admin-token',token)}catch(e){}$('tok').value='';start()};
 $('bOut').onclick=()=>{token='';try{localStorage.removeItem('autos-admin-token')}catch(e){}show('vLogin');say('Desconectado. La llave se borró de este navegador.')};
 $('bNew').onclick=()=>edit(null);
 $('cars').onclick=e=>{const b=e.target.closest('.car');if(b)edit(+b.dataset.i)};
