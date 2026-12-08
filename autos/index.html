@@ -292,7 +292,7 @@ $('form').addEventListener('submit',e=>{e.preventDefault();
 });
 applyLang();
 fetch('autos.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
-  autos=(d.autos||[]).filter(a=>a&&a.id).map(a=>({...a,fotos:(Array.isArray(a.fotos)?a.fotos:[]).map(p=>typeof p==='string'?{src:p}:p).filter(p=>p&&p.src)})).filter(a=>a.fotos.length);
+  autos=(d.autos||[]).filter(a=>a&&a.id).map(a=>({...a,fotos:(Array.isArray(a.fotos)?a.fotos:[]).map(p=>typeof p==='string'?{src:p}:p).filter(p=>p&&p.src).map(p=>({...p,src:String(p.src).replace(/^\/?autos\//,'')}))})).filter(a=>a.fotos.length);
   if(!autos.length){empty=true;showEmpty();return}
   pick(location.hash.slice(1),false);renderPk();
 }).catch(()=>{$('main').innerHTML=`<div class="err">${esc(L('loadErr'))}</div>`});

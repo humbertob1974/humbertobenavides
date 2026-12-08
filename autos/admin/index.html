@@ -73,7 +73,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--red)
       <li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">github.com/settings/personal-access-tokens/new</a> con su cuenta de GitHub.</li>
       <li>Nombre: <b>Galería de autos</b>. Vencimiento: el máximo que permita.</li>
       <li>En <b>Repository access</b> elija <b>Only select repositories</b> y seleccione <b>humbertobenavides</b>.</li>
-      <li>En <b>Permissions → Repository permissions → Contents</b> elija <b>Read and write</b>.</li>
+      <li>En <b>Permissions</b> toque <b>Add permissions</b>, elija <b>Contents</b> y cambie <b>Read-only</b> por <b>Read and write</b>. Este es el paso que más se olvida.</li>
       <li>Toque <b>Generate token</b>, copie la llave y péguela aquí abajo.</li>
     </ol>
   </div>
@@ -129,7 +129,8 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--red)
 
 <script>
 {
-const OWNER='humbertob1974',REPO='humbertobenavides',BR='main',JSON_PATH='autos/autos.json',IMG_DIR='autos/img/';
+const OWNER='humbertob1974',REPO='humbertobenavides',BR='main',JSON_PATH='autos/autos.json',IMG_DIR='img/',BASE='autos/';
+const norm=s=>String(s||'').replace(/^\/?autos\//,'');
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let token='';try{token=localStorage.getItem('autos-admin-token')||''}catch(e){}
@@ -141,7 +142,7 @@ const RAW='https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/'+BR+'/autos/';
 const enc=p=>p.split('/').map(encodeURIComponent).join('/');
 async function gh(path,opt={}){
   const r=await fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+path,{...opt,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+token,...(opt.body?{'Content-Type':'application/json'}:{})}});
-  if(r.status===401||r.status===403){const e=new Error('auth');e.code=r.status;throw e}
+  if(r.status===401||r.status===403){let m='';try{m=(await r.json()).message||''}catch(x){}const e=new Error(r.status===401?'auth':(/rate limit/i.test(m)?'rate':'perm'));e.gh=m;throw e}
   if(!r.ok&&r.status!==404){throw new Error('GitHub '+r.status)}
   return r.status===404?null:r.json();
 }
@@ -172,7 +173,7 @@ const slug=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().re
 
 function renderList(){
   const a=data.json.autos||[];
-  $('cars').innerHTML=a.length?a.map((c,i)=>{const f=(c.fotos||[])[0];const src=f?(typeof f==='string'?f:f.src):'';
+  $('cars').innerHTML=a.length?a.map((c,i)=>{const f=(c.fotos||[])[0];const src=f?norm(typeof f==='string'?f:f.src):'';
     return `<button class="car" data-i="${i}"><span class="ph" style="${src?`background-image:url('${esc(RAW+src)}')`:''}">${src?'':'Sin fotos: no se muestra'}</span><b>${esc(tx(c.marca,'es'))} ${esc(tx(c.modelo,'es'))}</b><small>${esc(c.anio)} · ${(c.fotos||[]).length} fotos ${c.enVenta?'· <span class="tag">En venta</span>':''}</small></button>`}).join('')
     :'<p class="note">Todavía no hay autos. Toque "Agregar auto" para empezar.</p>';
 }
@@ -189,7 +190,7 @@ function edit(i){
   $('c-color-en').value=tx(c.color,'en');$('c-color-es').value=tx(c.color,'es');$('c-trans-en').value=tx(c.transmision,'en');$('c-trans-es').value=tx(c.transmision,'es');
   $('c-km').value=tx(c.kilometraje,'en');$('c-desc-en').value=tx(c.descripcion,'en');$('c-desc-es').value=tx(c.descripcion,'es');
   $('c-venta').checked=!!c.enVenta;$('c-precio').value=c.precio||'';$('lPrecio').hidden=!c.enVenta;
-  photos=(c.fotos||[]).map(f=>typeof f==='string'?{src:f,en:'',es:''}:{src:f.src,en:tx(f.titulo,'en'),es:tx(f.titulo,'es')});
+  photos=(c.fotos||[]).map(f=>typeof f==='string'?{src:norm(f),en:'',es:''}:{src:norm(f.src),en:tx(f.titulo,'en'),es:tx(f.titulo,'es')});
   $('bDel').hidden=i==null;renderPhotos();show('vEdit');say('');scrollTo(0,0);
 }
 function addFiles(list){
@@ -211,7 +212,7 @@ async function save(e){
       if(p.file){n++;say(`Subiendo foto ${n} de ${total}…`);
         const blob=await shrink(p.file);
         src=IMG_DIR+id+'-'+Date.now().toString(36)+'-'+n+'.jpg';
-        await gh('/contents/'+enc(src),{method:'PUT',body:JSON.stringify({message:`Foto de ${marca} ${modelo} ${anio}`,content:await blobB64(blob),branch:BR})});
+        await gh('/contents/'+enc(BASE+src),{method:'PUT',body:JSON.stringify({message:`Foto de ${marca} ${modelo} ${anio}`,content:await blobB64(blob),branch:BR})});
         p.src=src;delete p.file;
       }
       const t=both(p.en,p.es);fotos.push(t?{src,titulo:t}:{src});
@@ -227,19 +228,22 @@ async function save(e){
     say(fotos.length?'Guardado. Se verá en la galería en unos minutos.':'Guardado. Este auto no aparecerá en la galería hasta que tenga fotos.','ok');
   }catch(err){fail(err)}finally{busy=false;$('bSave').disabled=false}
 }
-async function delFile(src){try{const f=await gh('/contents/'+enc(src)+'?ref='+BR);if(f)await gh('/contents/'+enc(src),{method:'DELETE',body:JSON.stringify({message:'Quitar foto',sha:f.sha,branch:BR})})}catch(e){}}
+async function delFile(src){src=BASE+norm(src);try{const f=await gh('/contents/'+enc(src)+'?ref='+BR);if(f)await gh('/contents/'+enc(src),{method:'DELETE',body:JSON.stringify({message:'Quitar foto',sha:f.sha,branch:BR})})}catch(e){}}
 function fail(err){
-  if(err.message==='auth'){say('GitHub no aceptó la llave. Revise que tenga permiso Contents: Read and write sobre humbertobenavides, o cree una nueva.','err')}
+  if(err.message==='auth'){say('GitHub dice que la llave no existe o ya venció (Bad credentials). Revise que la copió completa, empezando con github_pat_, o cree una nueva.','err')}
+  else if(err.message==='perm'){say('La llave es válida pero no tiene permiso para guardar en su sitio. En GitHub edite la llave: en Repository access debe estar humbertobenavides, y en Permissions → Contents debe decir Read and write (no Read-only). Guarde y vuelva a intentar; no hace falta crear otra.'+(err.gh?' (GitHub: '+err.gh+')':''),'err')}
+  else if(err.message==='rate'){say('GitHub pidió esperar un momento por exceso de solicitudes. Intente de nuevo en unos minutos.','err')}
   else if(err.message==='img'){say('No se pudo leer una de las fotos. Pruebe exportarla como JPG.','err')}
   else say('No se pudo guardar: '+err.message+'. Intente de nuevo.','err');
 }
 async function start(){
   if(!token){show('vLogin');return}
   say('Cargando…');
-  try{data=await loadData();renderList();show('vList');say('')}
+  try{const u=await fetch('https://api.github.com/user',{headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+token}});if(u.status===401){const e=new Error('auth');throw e}
+    data=await loadData();renderList();show('vList');say('')}
   catch(err){if(err.message==='auth'){token='';try{localStorage.removeItem('autos-admin-token')}catch(e){}show('vLogin')}fail(err)}
 }
-$('fLogin').onsubmit=e=>{e.preventDefault();token=$('tok').value.trim();try{localStorage.setItem('autos-admin-token',token)}catch(e){}$('tok').value='';start()};
+$('fLogin').onsubmit=e=>{e.preventDefault();const v=$('tok').value.replace(/\s+/g,'');if(!/^(github_pat_|ghp_)/.test(v)){say('Eso no parece una llave de GitHub. La llave empieza con github_pat_ y es un texto largo; se muestra una sola vez al crearla.','err');return}token=v;try{localStorage.setItem('autos-admin-token',token)}catch(e){}$('tok').value='';start()};
 $('bOut').onclick=()=>{token='';try{localStorage.removeItem('autos-admin-token')}catch(e){}show('vLogin');say('Desconectado. La llave se borró de este navegador.')};
 $('bNew').onclick=()=>edit(null);
 $('cars').onclick=e=>{const b=e.target.closest('.car');if(b)edit(+b.dataset.i)};
@@ -249,7 +253,7 @@ $('bDel').onclick=async()=>{
   if($('bDel').dataset.confirm!=='1'){$('bDel').dataset.confirm='1';$('bDel').textContent='Toque otra vez para borrar';setTimeout(()=>{$('bDel').dataset.confirm='';$('bDel').textContent='Borrar auto'},4000);return}
   busy=true;try{say('Borrando…');const srcs=(c.fotos||[]).map(f=>typeof f==='string'?f:f.src);
     data.json.autos.splice(cur,1);await saveData(`Borrar ${tx(c.marca,'es')} ${tx(c.modelo,'es')} ${c.anio}`);
-    for(const s of srcs)if(s.startsWith(IMG_DIR))await delFile(s);
+    for(const s of srcs)if(norm(s).startsWith(IMG_DIR))await delFile(s);
     data=await loadData();renderList();show('vList');say('Auto borrado.','ok')}catch(err){fail(err)}finally{busy=false;$('bDel').dataset.confirm='';$('bDel').textContent='Borrar auto'}
 };
 $('c-venta').onchange=()=>{$('lPrecio').hidden=!$('c-venta').checked};
