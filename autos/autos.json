@@ -215,12 +215,18 @@
         "en": "Detail and sale",
         "es": "Detalle y venta"
       },
-      "precio": "$250 USD",
+      "precio": "$185 USD",
       "descripcion": {
         "en": "Interior, engine, wheels and paperwork. Made for sale listings and appraisals.",
         "es": "Interior, motor, rines y documentos. Pensado para anuncios de venta y avalúos."
       },
-      "fotos": []
+      "fotos": [
+        "img/128i-2013-mxf9tbh5-5.jpg",
+        "img/128i-2013-mxf9txj7-14.jpg",
+        "img/128i-2013-mxf9tzuu-15.jpg",
+        "img/128i-2013-mxf9u9eo-19.jpg",
+        "img/128i-2013-mxf9ubl2-20.jpg"
+      ]
     }
   ]
 }
