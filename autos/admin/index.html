@@ -216,7 +216,7 @@ function renderCars(){
     :'<p class="note">Todavía no hay autos. Toque "Agregar auto" para empezar.</p>';
 }
 const DEF_PK=[
- {id:'atardecer',titulo:{en:'Sunset on location',es:'Locación al atardecer'},precio:'$550 USD',descripcion:{en:'Outdoor session at golden hour. 30 edited photos plus one rolling shot.',es:'Sesión en exterior a la hora dorada. 30 fotos editadas y una toma en movimiento.'},fotos:[]},
+ {id:'atardecer',titulo:{en:'Sunset on location',es:'Locación al atardecer'},precio:'$550 USD',descripcion:{en:'Outdoor session at golden hour. 30 edited photos.',es:'Sesión en exterior a la hora dorada. 30 fotos editadas.'},fotos:[]},
  {id:'detalle',titulo:{en:'Detail and sale',es:'Detalle y venta'},precio:'$250 USD',descripcion:{en:'Interior, engine, wheels and paperwork. Made for sale listings and appraisals.',es:'Interior, motor, rines y documentos. Pensado para anuncios de venta y avalúos.'},fotos:[]}];
 let pcur=null,psel=[];
 const pkgs=()=>{if(!Array.isArray(data.json.paquetes)||!data.json.paquetes.length)data.json.paquetes=JSON.parse(JSON.stringify(DEF_PK));return data.json.paquetes};
