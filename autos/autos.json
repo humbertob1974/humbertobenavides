@@ -1,4 +1,105 @@
 {
   "_instrucciones": "Vea autos/COMO-EDITAR.md. Un auto solo aparece en la galería cuando tiene al menos una foto.",
-  "autos": []
+  "autos": [
+    {
+      "id": "4c-spider-2015",
+      "marca": "Alfa Romeo",
+      "modelo": "4C Spider",
+      "anio": 2015,
+      "color": {
+        "en": "Black",
+        "es": "Negro"
+      },
+      "motor": "4 Cyl 1.75 liter",
+      "transmision": {
+        "en": "6 speed auto - Dual Clutch",
+        "es": "6 velocidades auto - Doble Clutch"
+      },
+      "kilometraje": "29K miles",
+      "enVenta": false,
+      "precio": "",
+      "descripcion": "2015 Alfa Romeo 4C Spider",
+      "fotos": [
+        {
+          "src": "autos/img/4c-spider-2015-mxf8n082-1.jpg"
+        },
+        {
+          "src": "autos/img/4c-spider-2015-mxf8n2dd-2.jpg"
+        },
+        {
+          "src": "autos/img/4c-spider-2015-mxf8n48j-3.jpg"
+        },
+        {
+          "src": "autos/img/4c-spider-2015-mxf8n5w9-4.jpg"
+        },
+        {
+          "src": "autos/img/4c-spider-2015-mxf8n86u-5.jpg"
+        },
+        {
+          "src": "autos/img/4c-spider-2015-mxf8na8r-6.jpg"
+        },
+        {
+          "src": "autos/img/4c-spider-2015-mxf8nbwf-7.jpg"
+        },
+        {
+          "src": "autos/img/4c-spider-2015-mxf8ndk9-8.jpg"
+        },
+        {
+          "src": "autos/img/4c-spider-2015-mxf8ng63-9.jpg"
+        },
+        {
+          "src": "autos/img/4c-spider-2015-mxf8ni62-10.jpg"
+        },
+        {
+          "src": "autos/img/4c-spider-2015-mxf8nk7n-11.jpg"
+        },
+        {
+          "src": "autos/img/4c-spider-2015-mxf8nmi3-12.jpg"
+        },
+        {
+          "src": "autos/img/4c-spider-2015-mxf8no67-13.jpg"
+        },
+        {
+          "src": "autos/img/4c-spider-2015-mxf8npzp-14.jpg"
+        },
+        {
+          "src": "autos/img/4c-spider-2015-mxf8nrt5-15.jpg"
+        },
+        {
+          "src": "autos/img/4c-spider-2015-mxf8nt8o-16.jpg"
+        },
+        {
+          "src": "autos/img/4c-spider-2015-mxf8nv0c-17.jpg"
+        },
+        {
+          "src": "autos/img/4c-spider-2015-mxf8nwmi-18.jpg"
+        },
+        {
+          "src": "autos/img/4c-spider-2015-mxf8nya9-19.jpg"
+        },
+        {
+          "src": "autos/img/4c-spider-2015-mxf8nzz6-20.jpg"
+        },
+        {
+          "src": "autos/img/4c-spider-2015-mxf8o1kz-21.jpg"
+        },
+        {
+          "src": "autos/img/4c-spider-2015-mxf8o3oa-22.jpg"
+        },
+        {
+          "src": "autos/img/4c-spider-2015-mxf8o5pp-23.jpg"
+        },
+        {
+          "src": "autos/img/4c-spider-2015-mxf8o7ne-24.jpg"
+        },
+        {
+          "src": "autos/img/4c-spider-2015-mxf8o99d-25.jpg"
+        },
+        {
+          "src": "autos/img/4c-spider-2015-mxf8obap-26.jpg"
+        }
+      ],
+      "datosDeEjemplo": false
+    }
+  ]
 }
