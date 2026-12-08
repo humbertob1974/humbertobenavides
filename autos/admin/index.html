@@ -56,6 +56,14 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--red)
 .steps{margin:0;padding-left:20px;color:#d8d4cc}
 .steps li{margin-bottom:6px}
 .note{font-size:13px;color:var(--mut)}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.pick button{all:unset;cursor:pointer;position:relative;border-radius:8px;overflow:hidden;outline:3px solid transparent;outline-offset:-3px;aspect-ratio:16/10;background:#1d1d20}
+.pick button img{width:100%;height:100%;object-fit:cover;display:block;opacity:.6}
+.pick button[aria-pressed=true]{outline-color:var(--ink)}
+.pick button[aria-pressed=true] img{opacity:1}
+.pick button:focus-visible{outline-color:#8ab4ff}
+.pick b{position:absolute;top:6px;left:6px;background:var(--ink);color:#111;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px}
+.pick small{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 4px;font-size:12px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#ddd}
 [hidden]{display:none!important}
 @media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -88,6 +96,34 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--red)
   <p class="sub">Un auto aparece en la galería en cuanto tiene al menos una foto. Los cambios se ven en el sitio en unos minutos.</p>
   <div class="row" style="margin-bottom:18px"><button class="btn" id="bNew">+ Agregar auto</button><button class="btn ghost" id="bOut">Desconectar este navegador</button></div>
   <div class="cars" id="cars"></div>
+  <h1 style="margin-top:44px">Paquetes de sesión</h1>
+  <p class="sub">Lo que se muestra en la sección de sesiones fotográficas: nombre, precio, descripción y las fotos de cada paquete.</p>
+  <div class="row" style="margin-bottom:18px"><button class="btn" id="bPkNew">+ Agregar paquete</button></div>
+  <div class="cars" id="pkgs" style="margin-bottom:40px"></div>
+</section>
+
+<section id="vPkg" hidden>
+  <h1 id="pTitle">Paquete</h1>
+  <p class="sub">Toque las fotos que quiere mostrar en este paquete. El número indica el orden; la 1 es la foto principal.</p>
+  <form id="fPkg">
+    <div class="panel grid">
+      <label>Nombre (inglés)<input id="p-t-en" required placeholder="Sunset on location"></label>
+      <label>Nombre (español)<input id="p-t-es" placeholder="Locación al atardecer"></label>
+      <label>Precio<input id="p-precio" placeholder="$550 USD"></label>
+      <div></div>
+      <label class="full">Descripción (inglés)<textarea id="p-d-en"></textarea></label>
+      <label class="full">Descripción (español)<textarea id="p-d-es"></textarea></label>
+    </div>
+    <div class="panel">
+      <h3>Fotos del paquete <span class="note" id="pCount"></span></h3>
+      <div class="pick" id="pick"></div>
+    </div>
+    <div class="row" style="margin-bottom:28px">
+      <button class="btn" type="submit" id="bPkSave">Guardar y publicar</button>
+      <button class="btn ghost" type="button" id="bPkBack">Volver</button>
+      <button class="btn danger" type="button" id="bPkDel">Borrar paquete</button>
+    </div>
+  </form>
 </section>
 
 <section id="vEdit" hidden>
@@ -136,7 +172,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let token='';try{token=localStorage.getItem('autos-admin-token')||''}catch(e){}
 let data=null,cur=null,photos=[],removed=[],busy=false;
 const say=(t,k)=>{const s=$('status');s.textContent=t;s.className=k||''};
-const show=v=>['vLogin','vList','vEdit'].forEach(x=>$(x).hidden=x!==v);
+const show=v=>['vLogin','vList','vEdit','vPkg'].forEach(x=>$(x).hidden=x!==v);
 const tx=(v,l)=>v&&typeof v==='object'?(v[l]??''):(v??'');
 const RAW='https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/'+BR+'/autos/';
 const enc=p=>p.split('/').map(encodeURIComponent).join('/');
@@ -156,6 +192,7 @@ async function loadData(){
 async function saveData(msg){
   const fresh=await loadData();
   const json={...fresh.json,autos:data.json.autos};
+  if(data.json.paquetes)json.paquetes=data.json.paquetes;
   await gh('/contents/'+enc(JSON_PATH),{method:'PUT',body:JSON.stringify({message:msg,content:b64utf8(JSON.stringify(json,null,2)+'\n'),branch:BR,...(fresh.sha?{sha:fresh.sha}:{})})});
 }
 function blobB64(blob){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(blob)})}
@@ -171,12 +208,54 @@ async function shrink(file){
 }
 const slug=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 
-function renderList(){
+function renderList(){renderPkgs();renderCars();}
+function renderCars(){
   const a=data.json.autos||[];
   $('cars').innerHTML=a.length?a.map((c,i)=>{const f=(c.fotos||[])[0];const src=f?norm(typeof f==='string'?f:f.src):'';
     return `<button class="car" data-i="${i}"><span class="ph" style="${src?`background-image:url('${esc(RAW+src)}')`:''}">${src?'':'Sin fotos: no se muestra'}</span><b>${esc(tx(c.marca,'es'))} ${esc(tx(c.modelo,'es'))}</b><small>${esc(c.anio)} · ${(c.fotos||[]).length} fotos ${c.enVenta?'· <span class="tag">En venta</span>':''}</small></button>`}).join('')
     :'<p class="note">Todavía no hay autos. Toque "Agregar auto" para empezar.</p>';
 }
+const DEF_PK=[
+ {id:'atardecer',titulo:{en:'Sunset on location',es:'Locación al atardecer'},precio:'$550 USD',descripcion:{en:'Outdoor session at golden hour. 30 edited photos.',es:'Sesión en exterior a la hora dorada. 30 fotos editadas.'},fotos:[]},
+ {id:'detalle',titulo:{en:'Detail and sale',es:'Detalle y venta'},precio:'$250 USD',descripcion:{en:'Interior, engine, wheels and paperwork. Made for sale listings and appraisals.',es:'Interior, motor, rines y documentos. Pensado para anuncios de venta y avalúos.'},fotos:[]}];
+let pcur=null,psel=[];
+const pkgs=()=>{if(!Array.isArray(data.json.paquetes)||!data.json.paquetes.length)data.json.paquetes=JSON.parse(JSON.stringify(DEF_PK));return data.json.paquetes};
+const allPics=()=>(data.json.autos||[]).flatMap(c=>(c.fotos||[]).map(f=>({src:norm(typeof f==='string'?f:f.src),car:`${tx(c.marca,'es')} ${tx(c.modelo,'es')}`})));
+function renderPkgs(){
+  $('pkgs').innerHTML=pkgs().map((p,i)=>{const f=(p.fotos||[])[0];return `<button class="car" data-p="${i}"><span class="ph" style="${f?`background-image:url('${esc(RAW+norm(f))}')`:''}">${f?'':'Sin fotos elegidas'}</span><b>${esc(tx(p.titulo,'es')||tx(p.titulo,'en'))}</b><small>${esc(p.precio||'')} · ${(p.fotos||[]).length} fotos</small></button>`}).join('');
+}
+function renderPick(){
+  const pics=allPics();
+  $('pick').innerHTML=pics.length?pics.map(p=>{const n=psel.indexOf(p.src);return `<button type="button" data-src="${esc(p.src)}" aria-pressed="${n>=0}"><img src="${esc(RAW+p.src)}" alt="" loading="lazy">${n>=0?`<b>${n+1}</b>`:''}<small>${esc(p.car)}</small></button>`}).join(''):'<p class="note">Primero suba fotos de algún auto; aquí podrá elegirlas.</p>';
+  $('pCount').textContent=psel.length?`· ${psel.length} elegidas`:'';
+}
+function editPkg(i){
+  pcur=i;const p=i==null?{}:pkgs()[i];
+  $('pTitle').textContent=i==null?'Nuevo paquete':(tx(p.titulo,'es')||tx(p.titulo,'en'));
+  $('p-t-en').value=tx(p.titulo,'en');$('p-t-es').value=tx(p.titulo,'es');$('p-precio').value=p.precio||'';
+  $('p-d-en').value=tx(p.descripcion,'en');$('p-d-es').value=tx(p.descripcion,'es');
+  psel=(p.fotos||[]).map(norm);$('bPkDel').hidden=i==null;renderPick();show('vPkg');say('');scrollTo(0,0);
+}
+$('bPkNew').onclick=()=>editPkg(null);
+$('pkgs').onclick=e=>{const b=e.target.closest('.car');if(b)editPkg(+b.dataset.p)};
+$('pick').onclick=e=>{const b=e.target.closest('button[data-src]');if(!b)return;const s=b.dataset.src,n=psel.indexOf(s);if(n>=0)psel.splice(n,1);else psel.push(s);renderPick()};
+$('bPkBack').onclick=()=>{renderList();show('vList');say('')};
+$('fPkg').onsubmit=async e=>{
+  e.preventDefault();if(busy)return;busy=true;$('bPkSave').disabled=true;
+  try{
+    const list=pkgs(),old=pcur==null?null:list[pcur];
+    const p={...(old||{}),id:old?.id||(slug($('p-t-en').value)||'paquete-'+Date.now()),titulo:both($('p-t-en').value,$('p-t-es').value),precio:$('p-precio').value.trim(),descripcion:both($('p-d-en').value,$('p-d-es').value),fotos:psel.slice()};
+    if(pcur==null){list.push(p);pcur=list.length-1}else list[pcur]=p;
+    say('Guardando…');await saveData(`${old?'Actualizar':'Agregar'} paquete ${tx(p.titulo,'es')||tx(p.titulo,'en')}`);
+    data=await loadData();editPkg(Math.min(pcur,pkgs().length-1));say('Guardado. Se verá en la sección de sesiones en unos minutos.','ok');
+  }catch(err){fail(err)}finally{busy=false;$('bPkSave').disabled=false}
+};
+$('bPkDel').onclick=async()=>{
+  if(busy||pcur==null)return;const b=$('bPkDel');
+  if(b.dataset.confirm!=='1'){b.dataset.confirm='1';b.textContent='Toque otra vez para borrar';setTimeout(()=>{b.dataset.confirm='';b.textContent='Borrar paquete'},4000);return}
+  busy=true;try{const p=pkgs().splice(pcur,1)[0];say('Borrando…');await saveData('Borrar paquete '+(tx(p.titulo,'es')||tx(p.titulo,'en')));data=await loadData();renderList();show('vList');say('Paquete borrado.','ok')}
+  catch(err){fail(err)}finally{busy=false;b.dataset.confirm='';b.textContent='Borrar paquete'}
+};
 function renderPhotos(){
   $('photos').innerHTML=photos.map((p,i)=>`<div class="photo"><img src="${esc(p.preview||(RAW+p.src))}" alt=""><div class="pb">${i===0?'<span class="cover">Portada</span>':''}
    <input data-i="${i}" data-k="en" value="${esc(p.en)}" placeholder="Título en inglés (opcional)"><input data-i="${i}" data-k="es" value="${esc(p.es)}" placeholder="Título en español (opcional)">
