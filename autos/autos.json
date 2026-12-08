@@ -100,6 +100,94 @@
         }
       ],
       "datosDeEjemplo": false
+    },
+    {
+      "id": "128i-2013",
+      "marca": "BMW",
+      "modelo": "128i",
+      "anio": 2013,
+      "color": {
+        "en": "Dark Gray",
+        "es": "Gris Oscuro"
+      },
+      "motor": "Inline 6 cyl N52",
+      "transmision": {
+        "en": "6 speed Auto",
+        "es": "6 velocidades Auto"
+      },
+      "kilometraje": "139K mi",
+      "enVenta": true,
+      "precio": "$7,500 USD",
+      "descripcion": {
+        "en": "2013 BMW 128i Coupe – Excellent Condition | Clean Title\n139,000 miles, automatic transmission. Exceptionally clean, excellent mechanical and cosmetic condition, cold A/C, everything works perfectly, and no warning lights or error messages.\nRecent maintenance:\n* New spark plugs and electric water pump.\n* Fresh engine oil, oil filter, and air filter.\n* Tires with over 75% tread life and transferable warranty.\n* Valve cover gasket was replaced with BMW OEM and upgraded to aluminum\nUpgrades:\n* Upgraded headlights and exterior LED lighting, properly coded to prevent system errors.\n* Full interior LED lighting.\n* Digital rearview mirror with front and rear recording cameras.\n* BMW M Sport Grilles\nPowered by the legendary 3.0L N52 inline-six, considered one of BMW’s most reliable and durable engines, capable of reaching 250,000–300,000 miles with proper maintenance.\nClean Texas title in my name and in hand.\nSerious buyers only. Cash payment in full, no financing, payment plans, or trades. Reasonable offers are welcome; lowball offers will be ignored. If it’s listed, it’s available.",
+        "es": "2013 BMW 128i Coupé – Excelentes condiciones | Título limpio\n139,000 millas, transmisión automática. Excepcionalmente limpio, en excelentes condiciones mecánicas y estéticas. Aire acondicionado frío, todo funciona perfectamente, sin luces de advertencia ni mensajes de error.\nMantenimiento reciente:\n- Bujías y bomba de agua eléctrica nuevas.\n- Cambio reciente de aceite de motor, filtro de aceite y filtro de aire.\n- Llantas con más del 75% de vida útil y garantía transferible.\n- Empaque de la tapa de válvulas reemplazado con una pieza original BMW (OEM) y actualización de la tapa de válvulas a aluminio.\nMejoras y equipamiento:\n- Faros delanteros mejorados e iluminación exterior LED, correctamente codificada para evitar errores en el sistema.\n- Iluminación interior completamente LED.\n- Espejo retrovisor digital con cámaras delantera y trasera con función de grabación.\n- Parrillas delanteras BMW M Sport.\nEquipado con el legendario motor N52 de 3.0 litros y seis cilindros en línea, considerado uno de los motores más confiables y duraderos de BMW, capaz de alcanzar entre 250,000 y 300,000 millas con el mantenimiento adecuado.\nTítulo limpio de Texas, a mi nombre y en mano.\nÚnicamente compradores serios. Pago en efectivo y en una sola exhibición. No acepto financiamiento, pagos en parcialidades ni cambios.\nSe aceptan ofertas razonables; las ofertas excesivamente bajas serán ignoradas.\nSi el anuncio sigue publicado, el vehículo está disponible."
+      },
+      "fotos": [
+        {
+          "src": "img/128i-2013-mxf9t0bf-1.jpg"
+        },
+        {
+          "src": "img/128i-2013-mxf9t3qn-2.jpg"
+        },
+        {
+          "src": "img/128i-2013-mxf9t6kn-3.jpg"
+        },
+        {
+          "src": "img/128i-2013-mxf9t8te-4.jpg"
+        },
+        {
+          "src": "img/128i-2013-mxf9tbh5-5.jpg"
+        },
+        {
+          "src": "img/128i-2013-mxf9tdxa-6.jpg"
+        },
+        {
+          "src": "img/128i-2013-mxf9tgdk-7.jpg"
+        },
+        {
+          "src": "img/128i-2013-mxf9tiwg-8.jpg"
+        },
+        {
+          "src": "img/128i-2013-mxf9tl76-9.jpg"
+        },
+        {
+          "src": "img/128i-2013-mxf9tni1-10.jpg"
+        },
+        {
+          "src": "img/128i-2013-mxf9tqeo-11.jpg"
+        },
+        {
+          "src": "img/128i-2013-mxf9tsjj-12.jpg"
+        },
+        {
+          "src": "img/128i-2013-mxf9tv0n-13.jpg"
+        },
+        {
+          "src": "img/128i-2013-mxf9txj7-14.jpg"
+        },
+        {
+          "src": "img/128i-2013-mxf9tzuu-15.jpg"
+        },
+        {
+          "src": "img/128i-2013-mxf9u2f2-16.jpg"
+        },
+        {
+          "src": "img/128i-2013-mxf9u4vp-17.jpg"
+        },
+        {
+          "src": "img/128i-2013-mxf9u75q-18.jpg"
+        },
+        {
+          "src": "img/128i-2013-mxf9u9eo-19.jpg"
+        },
+        {
+          "src": "img/128i-2013-mxf9ubl2-20.jpg"
+        },
+        {
+          "src": "img/128i-2013-mxf9ue3x-21.jpg"
+        }
+      ],
+      "datosDeEjemplo": false
     }
   ],
   "paquetes": [
