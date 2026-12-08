@@ -3,6 +3,8 @@
 La galería vive en la carpeta `autos/` de su sitio (humbertobenavides.com/autos).
 Todo se hace desde el navegador en GitHub, sin instalar nada. Cada cambio aparece en el sitio en 1 a 2 minutos.
 
+**La galería crece sola:** un auto solo aparece cuando tiene al menos una foto. Puede dar de alta los 6 autos desde ahora con `"fotos": []` y ninguno se verá hasta que le agregue fotos. Mientras no haya ningún auto con fotos, la página muestra el aviso "The collection is being photographed".
+
 ## 1. Subir fotos
 
 1. Abra https://github.com/humbertob1974/humbertobenavides/tree/main/autos/img
@@ -18,7 +20,7 @@ Recomendaciones:
 
 1. Abra https://github.com/humbertob1974/humbertobenavides/blob/main/autos/autos.json
 2. Toque el lápiz (**Edit this file**).
-3. Busque su auto y, en `"fotos"`, agregue una línea por foto:
+3. Busque su auto (o agréguelo con la plantilla de la sección 3) y, en `"fotos"`, agregue una línea por foto:
 
 ```json
 "fotos": [
@@ -57,8 +59,6 @@ Cada auto se ve así. Los textos pueden ir en los dos idiomas (`{"en": "...", "e
 - `id`: único, sin espacios ni acentos. También es el enlace directo: humbertobenavides.com/autos/#mustang-1967
 - `enVenta`: `true` muestra la etiqueta "For sale / En venta" y el precio; `false` lo muestra como colección privada.
 - `datosDeEjemplo`: póngalo en `false` cuando los datos sean reales. Si ningún auto lo tiene en `true`, desaparece el aviso de "muestra".
-- Un auto sin fotos muestra "Photos coming soon / Fotos próximamente".
-
-Para borrar las fotos de muestra, abra cada archivo `.svg` en `autos/img/` y use el menú **⋯ → Delete file**, o pídale a Claude que lo haga.
+- Un auto sin fotos no aparece en la galería.
 
 Si algo deja de cargar después de editar, casi siempre es una coma o comilla de más en `autos.json`. Puede revisarlo en https://jsonlint.com

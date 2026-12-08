@@ -182,7 +182,7 @@ en:{brandSub:'· Cars',navHome:'Benavides Trusted Advisors',navCol:'Collection',
  pick:'Choose a car',photos:'Car photos',thumbs:'Thumbnails',prev:'Previous photo',next:'Next photo',full:'View full screen',close:'Close',photo:'Photo',
  sale:'For sale',col:'Collection',private:'Private collection · not for sale',ask:'Ask about this car',want:'I want photos like these of my car',sampleData:'Sample details.',soon:'Photos coming soon',
  make:'Make',model:'Model',year:'Year',color:'Color',engine:'Engine',trans:'Transmission',miles:'Mileage',session:'Photo session',buy:'Purchase',
- waHi:'Hi Humberto, this is',waReason:'Reason',waOk:'WhatsApp opened with your message ready to send.',waFail:'If WhatsApp did not open, <a href="{u}" target="_blank" rel="noreferrer">tap here</a> or call +1 956 220 6880.',loadErr:'The car list (autos.json) could not be loaded.',
+ waHi:'Hi Humberto, this is',waReason:'Reason',waOk:'WhatsApp opened with your message ready to send.',waFail:'If WhatsApp did not open, <a href="{u}" target="_blank" rel="noreferrer">tap here</a> or call +1 956 220 6880.',loadErr:'The car list (autos.json) could not be loaded.',empty:'The collection is being photographed. New cars will appear here soon.',
  pk:[['Studio','$350 USD','Neutral backdrop and studio lighting. 20 edited photos: profile, three-quarter and details.'],['Sunset on location','$550 USD','Outdoor session at golden hour. 30 edited photos plus one rolling shot.'],['Detail and sale','$250 USD','Interior, engine, wheels and paperwork. Made for sale listings and appraisals.']],
  steps:[['Booking','We pick the date, package and location.'],['Prep','We check the car is clean and detailed.'],['Session','Photography with professional lighting.'],['Delivery','Private online gallery and high-resolution files.']]},
 es:{brandSub:'· Autos',navHome:'Benavides Trusted Advisors',navCol:'Colección',navSes:'Sesiones fotográficas',navCon:'Contacto',h1:'La colección de la familia',intro:'Autos fotografiados en estudio y en locación. Elija un auto, recorra sus fotos y abra cualquiera en pantalla completa.',sample:'Fotos y datos de muestra',
@@ -191,17 +191,17 @@ es:{brandSub:'· Autos',navHome:'Benavides Trusted Advisors',navCol:'Colección'
  pick:'Elegir auto',photos:'Fotos del auto',thumbs:'Miniaturas',prev:'Foto anterior',next:'Foto siguiente',full:'Ver en pantalla completa',close:'Cerrar',photo:'Foto',
  sale:'En venta',col:'Colección',private:'Colección privada · no está en venta',ask:'Preguntar por este auto',want:'Quiero fotos así de mi auto',sampleData:'Datos de muestra.',soon:'Fotos próximamente',
  make:'Marca',model:'Modelo',year:'Año',color:'Color',engine:'Motor',trans:'Transmisión',miles:'Kilometraje',session:'Sesión fotográfica',buy:'Compra',
- waHi:'Hola Humberto, soy',waReason:'Motivo',waOk:'Se abrió WhatsApp con su mensaje listo para enviar.',waFail:'Si WhatsApp no se abrió, <a href="{u}" target="_blank" rel="noreferrer">toque aquí</a> o llame al +1 956 220 6880.',loadErr:'No se pudo cargar la lista de autos (autos.json).',
+ waHi:'Hola Humberto, soy',waReason:'Motivo',waOk:'Se abrió WhatsApp con su mensaje listo para enviar.',waFail:'Si WhatsApp no se abrió, <a href="{u}" target="_blank" rel="noreferrer">toque aquí</a> o llame al +1 956 220 6880.',loadErr:'No se pudo cargar la lista de autos (autos.json).',empty:'La colección se está fotografiando. Muy pronto aparecerán aquí los autos.',
  pk:[['Estudio','$350 USD','Fondo neutro e iluminación de estudio. 20 fotos editadas: perfil, tres cuartos y detalles.'],['Locación al atardecer','$550 USD','Sesión en exterior a la hora dorada. 30 fotos editadas y una toma en movimiento.'],['Detalle y venta','$250 USD','Interior, motor, rines y documentos. Pensado para anuncios de venta y avalúos.']],
  steps:[['Agenda','Elegimos fecha, paquete y locación.'],['Preparación','Revisamos limpieza y detalles del auto.'],['Sesión','Fotografía con iluminación profesional.'],['Entrega','Galería privada en línea y archivos en alta resolución.']]}
 };
-const PKIMG=['img/porsche-911-1989-perfil.svg','img/mustang-1967-atardecer.svg','img/c10-1972-rin.svg'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let lang='en';try{if(localStorage.getItem('autos-lang')==='es')lang='es'}catch(e){}
 const L=k=>T[lang][k];
 const tx=v=>v&&typeof v==='object'?(v[lang]??v.en??v.es??''):(v??'');
-let autos=[],car=null,idx=0;
+let autos=[],car=null,idx=0,empty=false;
+function showEmpty(){$('cars').hidden=true;$('main').innerHTML=`<div class="err">${esc(L('empty'))}</div>`;$('sampleTag').hidden=true;$('f-motivo').innerHTML=`<option>${esc(L('session'))}</option>`;renderPk()}
 const reel=$('reel'),thumbs=$('thumbs'),lb=$('lb');
 const name=a=>`${tx(a.marca)} ${tx(a.modelo)}`;
 const label=a=>`${name(a)} ${a.anio??''}`.trim();
@@ -212,10 +212,15 @@ function applyLang(){
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
   $('cars').setAttribute('aria-label',L('pick'));reel.setAttribute('aria-label',L('photos'));thumbs.setAttribute('aria-label',L('thumbs'));
   [['prev','prev'],['next','next'],['fs','full'],['lbP','prev'],['lbN','next'],['lbX','close']].forEach(([id,k])=>$(id).setAttribute('aria-label',L(k)));
-  $('pk').innerHTML=L('pk').map((k,i)=>`<article><img src="${PKIMG[i]}" alt="" loading="lazy"><div><h3>${esc(k[0])}</h3><p>${esc(k[2])}</p><span class="disp">${esc(k[1])}</span></div></article>`).join('');
+  renderPk();
   $('steps').innerHTML=L('steps').map(s=>`<li><b>${esc(s[0])}</b>${esc(s[1])}</li>`).join('');
   $('msg').textContent='';
+  if(empty)showEmpty();
   if(car){renderCars();renderSheet();renderPhotos(idx)}
+}
+function renderPk(){
+  const pics=autos.flatMap(a=>a.fotos.map(p=>p.src));
+  $('pk').innerHTML=L('pk').map((k,i)=>`<article>${pics.length?`<img src="${esc(pics[(i*3)%pics.length])}" alt="" loading="lazy">`:''}<div><h3>${esc(k[0])}</h3><p>${esc(k[2])}</p><span class="disp">${esc(k[1])}</span></div></article>`).join('');
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('autos-lang',lang)}catch(e){}applyLang()});
 
@@ -287,9 +292,9 @@ $('form').addEventListener('submit',e=>{e.preventDefault();
 });
 applyLang();
 fetch('autos.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
-  autos=(d.autos||[]).filter(a=>a&&a.id).map(a=>({...a,fotos:(Array.isArray(a.fotos)?a.fotos:[]).map(p=>typeof p==='string'?{src:p}:p).filter(p=>p&&p.src)}));
-  if(!autos.length)throw 0;
-  pick(location.hash.slice(1),false);
+  autos=(d.autos||[]).filter(a=>a&&a.id).map(a=>({...a,fotos:(Array.isArray(a.fotos)?a.fotos:[]).map(p=>typeof p==='string'?{src:p}:p).filter(p=>p&&p.src)})).filter(a=>a.fotos.length);
+  if(!autos.length){empty=true;showEmpty();return}
+  pick(location.hash.slice(1),false);renderPk();
 }).catch(()=>{$('main').innerHTML=`<div class="err">${esc(L('loadErr'))}</div>`});
 }
 </script>
