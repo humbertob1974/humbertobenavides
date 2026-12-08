@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cars | Humberto Benavides</title>
+<meta name="claude:search" content="Bilingual (English and Spanish) web gallery of a private classic car collection, with a large photo, full-screen view and thumbnail strip. Visitors pick a car, browse its photos and see its spec sheet and whether it is for sale. Dark photo-studio style, with a car photo session offer and a WhatsApp contact form.">
+<meta name="description" content="Benavides De La Fuente car collection: photos, specs and cars for sale, plus professional photo sessions for your car.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a photographer's showroom, hushed and confident
+   IDEA a studio contact sheet and light table: one hero frame, the roll of frames beneath
+   PICTURE the large photo stage, full width, with its thumbnail strip
+   COLOUR studio black ground, warm white ink, racing red only for "En venta"
+   TYPE Archivo expanded 800 for names + Inter for text
+   LAYOUT laptop: car selector row, stage left + spec sheet right; phone: selector, stage, thumbs, sheet */
+:root{color-scheme:dark;--bg:#0c0c0d;--panel:#151517;--line:#2a2a2e;--ink:#f2efe9;--mut:#a6a29b;--red:#e5412f;--ok:#7fb48a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,.disp{font-family:Archivo,Inter,sans-serif;font-stretch:118%;letter-spacing:-.02em;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;min-height:60px}
+.brand{font-weight:800;font-size:18px;text-decoration:none}
+.brand span{color:var(--mut);font-weight:500;font-stretch:100%}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{text-decoration:none;color:var(--mut)}nav ul a:hover{color:var(--ink)}
+.lang{display:flex;align-items:center;gap:2px;color:var(--mut)}
+.lang button{all:unset;cursor:pointer;font:600 13px Inter,sans-serif;padding:6px 8px;border-radius:6px;color:var(--mut);min-width:28px;text-align:center}
+.lang button[aria-pressed=true]{color:#111;background:var(--ink)}
+.noimg{display:grid;place-items:center;aspect-ratio:16/10;border-radius:6px;background:#1d1d20;color:var(--mut);font-size:13px;text-align:center;padding:6px}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;padding:34px 0 20px}
+.head h1{font-size:clamp(32px,4.6vw,52px);text-wrap:balance}
+.head p{margin:6px 0 0;color:var(--mut);max-width:60ch}
+.sample{font-size:13px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.cars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding-bottom:22px}
+.car{all:unset;cursor:pointer;display:grid;gap:6px;padding:6px 6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);transition:border-color .2s}
+.car img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px;display:block}
+.car b{font-family:Archivo,sans-serif;font-stretch:110%;font-size:15px;line-height:1.15;padding:0 4px}
+.car small{display:flex;justify-content:space-between;gap:6px;padding:0 4px;color:var(--mut);font-size:13px}
+.car:hover{border-color:#55555c}
+.car[aria-current=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.car:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.dot{color:var(--red);font-weight:600}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start;padding-bottom:56px}
+.stage{position:relative;background:#000;border-radius:12px;overflow:hidden}
+.reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:16/10}
+.reel::-webkit-scrollbar{display:none}
+.reel figure{flex:0 0 100%;margin:0;scroll-snap-align:center;cursor:zoom-in}
+.reel img{width:100%;height:100%;object-fit:cover;display:block}
+.ctl{position:absolute;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:0;background:rgba(10,10,11,.6);color:#fff;font-size:22px;cursor:pointer;backdrop-filter:blur(6px)}
+.ctl:hover{background:rgba(10,10,11,.85)}
+.prev{left:14px;top:50%;translate:0 -50%}.next{right:14px;top:50%;translate:0 -50%}
+.fs{right:14px;top:14px;font-size:18px}
+.cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:12px;padding:30px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.7));font-size:14px;pointer-events:none}
+.cap span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 4px;scroll-snap-type:x proximity}
+.thumbs button{all:unset;flex:0 0 clamp(84px,13%,132px);aspect-ratio:16/10;border-radius:6px;overflow:hidden;cursor:pointer;opacity:.5;outline:2px solid transparent;outline-offset:1px;scroll-snap-align:start;transition:opacity .2s}
+.thumbs button:hover{opacity:.85}
+.thumbs button[aria-current=true]{opacity:1;outline-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px}
+.sheet .yr{color:var(--mut);font-size:15px}
+.sheet h2{font-size:30px;margin:2px 0 14px}
+.status{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px;padding:14px 16px;border-radius:10px;margin-bottom:18px;background:#1d1d20}
+.status.sale{background:color-mix(in srgb,var(--red) 16%,#151517);border:1px solid color-mix(in srgb,var(--red) 55%,transparent)}
+.status b{font-size:15px}.status.sale b{color:#ff8f80}
+.price{font-family:Archivo,sans-serif;font-stretch:110%;font-weight:800;font-size:26px;white-space:nowrap}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;margin:0 0 16px;font-size:15px}
+dt,dd{padding:9px 0;border-top:1px solid var(--line);margin:0}
+dt{color:var(--mut);padding-right:16px}dd{text-align:right}
+.desc{color:#d8d4cc;font-size:15px;margin:0 0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:0;background:var(--ink);color:#111;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid #55555c}
+.sheet .btn{width:100%}
+.band{border-top:1px solid var(--line);padding:clamp(36px,5vw,72px) 0}
+.band h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:10px;text-wrap:balance}
+.lead{color:var(--mut);max-width:62ch;margin:0 0 28px}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pk article{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.pk img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.pk div{padding:18px 20px 22px;display:grid;gap:8px;flex:1}
+.pk h3{font-size:21px}
+.pk p{margin:0;color:var(--mut);font-size:15px}
+.pk .disp{font-size:22px;font-weight:800;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:30px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{border-top:2px solid var(--ink);padding-top:12px;font-size:15px;color:#d8d4cc}
+.steps b{display:block;color:var(--ink);font-size:16px}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px}
+label{display:grid;gap:6px;font-size:14px;color:var(--mut)}
+.full{grid-column:1/-1}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid #3a3a40;border-radius:8px;padding:11px 12px;min-height:46px;width:100%}
+textarea{min-height:110px;resize:vertical}
+#msg{grid-column:1/-1;font-size:15px;color:var(--ok);margin:0}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.lb{position:fixed;inset:0;z-index:50;background:#000;display:none;grid-template-rows:auto minmax(0,1fr) auto}
+.lb.open{display:grid}
+.lb header,.lb .lbcap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;font-size:15px}
+.lb .lbimg{position:relative;display:grid;place-items:center;min-height:0}
+.lb .lbimg img{max-width:100%;max-height:100%;object-fit:contain}
+.lb .ctl{position:absolute}
+.lb .x{position:static;font-size:20px}
+.err{padding:40px;border:1px dashed var(--line);border-radius:12px;color:var(--mut)}
+@media(max-width:1000px){.main{grid-template-columns:minmax(0,1fr)}.cars{grid-template-columns:repeat(3,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.cars{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.car{flex:0 0 46%;scroll-snap-align:start}.pk{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:minmax(0,1fr)}.ctl{width:40px;height:40px;font-size:19px}.prev{left:8px}.next{right:8px}.fs{right:8px;top:8px}nav ul{gap:4px 16px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand disp" href="#coleccion">Benavides De La Fuente <span data-t="brandSub">· Cars</span></a>
+  <ul><li><a href="/" data-t="navHome">Benavides Trusted Advisors</a></li><li><a href="#coleccion" data-t="navCol">Collection</a></li><li><a href="#sesiones" data-t="navSes">Photo sessions</a></li><li><a href="#contacto" data-t="navCon">Contact</a></li>
+  <li class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><span aria-hidden="true">/</span><button type="button" data-lang="es">ES</button></li></ul>
+</div></nav>
+
+<main class="wrap" id="coleccion">
+  <div class="head">
+    <div>
+      <h1 data-t="h1">The family collection</h1>
+      <p data-t="intro">Cars photographed in the studio and on location. Pick a car, browse its photos and open any of them full screen.</p>
+    </div>
+    <span class="sample" id="sampleTag" data-t="sample" hidden>Sample photos and details</span>
+  </div>
+  <div class="cars" id="cars" role="tablist"></div>
+  <div class="main" id="main">
+    <section>
+      <div class="stage">
+        <div class="reel" id="reel" tabindex="0"></div>
+        <button class="ctl prev" id="prev">‹</button>
+        <button class="ctl next" id="next">›</button>
+        <button class="ctl fs" id="fs">⛶</button>
+        <div class="cap"><span id="capT"></span><span id="capN"></span></div>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </section>
+    <aside class="sheet" id="sheet" aria-live="polite"></aside>
+  </div>
+</main>
+
+<section class="band" id="sesiones"><div class="wrap">
+  <h2 data-t="sesH">Photo sessions for your car</h2>
+  <p class="lead" data-t="sesLead">The same photos you see in this gallery, now for your car: in the studio, on location or at sunset. Great for selling, insurance, social media, or simply a keepsake done right.</p>
+  <div class="pk" id="pk"></div>
+  <ol class="steps" id="steps"></ol>
+  <p class="note" data-t="pkNote">Sample packages and prices, to be adjusted.</p>
+</div></section>
+
+<section class="band" id="contacto"><div class="wrap">
+  <h2 data-t="conH">Contact</h2>
+  <p class="lead" data-t="conLead">Ask about a car for sale or book a session. Your message opens in WhatsApp, ready to send.</p>
+  <form id="form">
+    <label><span data-t="fName">Name</span><input id="f-nombre" required autocomplete="name"></label>
+    <label><span data-t="fContact">Email or phone</span><input id="f-contacto" required></label>
+    <label class="full"><span data-t="fReason">Reason</span><select id="f-motivo"></select></label>
+    <label class="full"><span data-t="fMsg">Message</span><textarea id="f-mensaje"></textarea></label>
+    <div><button class="btn" type="submit" data-t="fSend">Send via WhatsApp</button></div>
+    <p id="msg" role="status"></p>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span><span data-t="foot">Benavides De La Fuente Collection</span> · WhatsApp +1 956 220 6880</span><a href="/">humbertobenavides.com</a></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <header><span id="lbT"></span><button class="ctl x" id="lbX">✕</button></header>
+  <div class="lbimg"><img id="lbImg" alt=""><button class="ctl prev" id="lbP">‹</button><button class="ctl next" id="lbN">›</button></div>
+  <div class="lbcap"><span id="lbC"></span><span id="lbNum"></span></div>
+</div>
+
+<script>
+{
+const T={
+en:{brandSub:'· Cars',navHome:'Benavides Trusted Advisors',navCol:'Collection',navSes:'Photo sessions',navCon:'Contact',h1:'The family collection',intro:'Cars photographed in the studio and on location. Pick a car, browse its photos and open any of them full screen.',sample:'Sample photos and details',
+ sesH:'Photo sessions for your car',sesLead:'The same photos you see in this gallery, now for your car: in the studio, on location or at sunset. Great for selling, insurance, social media, or simply a keepsake done right.',pkNote:'Sample packages and prices, to be adjusted.',
+ conH:'Contact',conLead:'Ask about a car for sale or book a session. Your message opens in WhatsApp, ready to send.',fName:'Name',fContact:'Email or phone',fReason:'Reason',fMsg:'Message',fSend:'Send via WhatsApp',foot:'Benavides De La Fuente Collection',
+ pick:'Choose a car',photos:'Car photos',thumbs:'Thumbnails',prev:'Previous photo',next:'Next photo',full:'View full screen',close:'Close',photo:'Photo',
+ sale:'For sale',col:'Collection',private:'Private collection · not for sale',ask:'Ask about this car',want:'I want photos like these of my car',sampleData:'Sample details.',soon:'Photos coming soon',
+ make:'Make',model:'Model',year:'Year',color:'Color',engine:'Engine',trans:'Transmission',miles:'Mileage',session:'Photo session',buy:'Purchase',
+ waHi:'Hi Humberto, this is',waReason:'Reason',waOk:'WhatsApp opened with your message ready to send.',waFail:'If WhatsApp did not open, <a href="{u}" target="_blank" rel="noreferrer">tap here</a> or call +1 956 220 6880.',loadErr:'The car list (autos.json) could not be loaded.',empty:'The collection is being photographed. New cars will appear here soon.',
+ pk:[['Studio','$350 USD','Neutral backdrop and studio lighting. 20 edited photos: profile, three-quarter and details.'],['Sunset on location','$550 USD','Outdoor session at golden hour. 30 edited photos plus one rolling shot.'],['Detail and sale','$250 USD','Interior, engine, wheels and paperwork. Made for sale listings and appraisals.']],
+ steps:[['Booking','We pick the date, package and location.'],['Prep','We check the car is clean and detailed.'],['Session','Photography with professional lighting.'],['Delivery','Private online gallery and high-resolution files.']]},
+es:{brandSub:'· Autos',navHome:'Benavides Trusted Advisors',navCol:'Colección',navSes:'Sesiones fotográficas',navCon:'Contacto',h1:'La colección de la familia',intro:'Autos fotografiados en estudio y en locación. Elija un auto, recorra sus fotos y abra cualquiera en pantalla completa.',sample:'Fotos y datos de muestra',
+ sesH:'Sesiones fotográficas para su auto',sesLead:'Las mismas fotos que ve en esta galería, ahora para su auto: en estudio, en locación o al atardecer. Ideal para venta, seguros, redes sociales o simplemente para tener el recuerdo bien hecho.',pkNote:'Paquetes y precios de ejemplo, para ajustar.',
+ conH:'Contacto',conLead:'Para preguntar por un auto en venta o agendar una sesión. Su mensaje se abre en WhatsApp, listo para enviar.',fName:'Nombre',fContact:'Correo o teléfono',fReason:'Motivo',fMsg:'Mensaje',fSend:'Enviar por WhatsApp',foot:'Colección Benavides De La Fuente',
+ pick:'Elegir auto',photos:'Fotos del auto',thumbs:'Miniaturas',prev:'Foto anterior',next:'Foto siguiente',full:'Ver en pantalla completa',close:'Cerrar',photo:'Foto',
+ sale:'En venta',col:'Colección',private:'Colección privada · no está en venta',ask:'Preguntar por este auto',want:'Quiero fotos así de mi auto',sampleData:'Datos de muestra.',soon:'Fotos próximamente',
+ make:'Marca',model:'Modelo',year:'Año',color:'Color',engine:'Motor',trans:'Transmisión',miles:'Kilometraje',session:'Sesión fotográfica',buy:'Compra',
+ waHi:'Hola Humberto, soy',waReason:'Motivo',waOk:'Se abrió WhatsApp con su mensaje listo para enviar.',waFail:'Si WhatsApp no se abrió, <a href="{u}" target="_blank" rel="noreferrer">toque aquí</a> o llame al +1 956 220 6880.',loadErr:'No se pudo cargar la lista de autos (autos.json).',empty:'La colección se está fotografiando. Muy pronto aparecerán aquí los autos.',
+ pk:[['Estudio','$350 USD','Fondo neutro e iluminación de estudio. 20 fotos editadas: perfil, tres cuartos y detalles.'],['Locación al atardecer','$550 USD','Sesión en exterior a la hora dorada. 30 fotos editadas y una toma en movimiento.'],['Detalle y venta','$250 USD','Interior, motor, rines y documentos. Pensado para anuncios de venta y avalúos.']],
+ steps:[['Agenda','Elegimos fecha, paquete y locación.'],['Preparación','Revisamos limpieza y detalles del auto.'],['Sesión','Fotografía con iluminación profesional.'],['Entrega','Galería privada en línea y archivos en alta resolución.']]}
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang='en';try{if(localStorage.getItem('autos-lang')==='es')lang='es'}catch(e){}
+const L=k=>T[lang][k];
+const tx=v=>v&&typeof v==='object'?(v[lang]??v.en??v.es??''):(v??'');
+let autos=[],car=null,idx=0,empty=false;
+function showEmpty(){$('cars').hidden=true;$('main').innerHTML=`<div class="err">${esc(L('empty'))}</div>`;$('sampleTag').hidden=true;$('f-motivo').innerHTML=`<option>${esc(L('session'))}</option>`;renderPk()}
+const reel=$('reel'),thumbs=$('thumbs'),lb=$('lb');
+const name=a=>`${tx(a.marca)} ${tx(a.modelo)}`;
+const label=a=>`${name(a)} ${a.anio??''}`.trim();
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=L(el.dataset.t)});
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  $('cars').setAttribute('aria-label',L('pick'));reel.setAttribute('aria-label',L('photos'));thumbs.setAttribute('aria-label',L('thumbs'));
+  [['prev','prev'],['next','next'],['fs','full'],['lbP','prev'],['lbN','next'],['lbX','close']].forEach(([id,k])=>$(id).setAttribute('aria-label',L(k)));
+  renderPk();
+  $('steps').innerHTML=L('steps').map(s=>`<li><b>${esc(s[0])}</b>${esc(s[1])}</li>`).join('');
+  $('msg').textContent='';
+  if(empty)showEmpty();
+  if(car){renderCars();renderSheet();renderPhotos(idx)}
+}
+function renderPk(){
+  const pics=autos.flatMap(a=>a.fotos.map(p=>p.src));
+  $('pk').innerHTML=L('pk').map((k,i)=>`<article>${pics.length?`<img src="${esc(pics[(i*3)%pics.length])}" alt="" loading="lazy">`:''}<div><h3>${esc(k[0])}</h3><p>${esc(k[2])}</p><span class="disp">${esc(k[1])}</span></div></article>`).join('');
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('autos-lang',lang)}catch(e){}applyLang()});
+
+function renderCars(){
+  $('cars').innerHTML=autos.map(a=>`<button class="car" role="tab" data-id="${esc(a.id)}" aria-current="${a===car}">${a.fotos[0]?`<img src="${esc(a.fotos[0].src)}" alt="" loading="lazy">`:`<span class="noimg">${esc(L('soon'))}</span>`}<b>${esc(name(a))}</b><small><span>${esc(a.anio)}</span>${a.enVenta?`<span class="dot">${esc(L('sale'))}</span>`:`<span>${esc(L('col'))}</span>`}</small></button>`).join('');
+  const opts=[L('session'),...autos.filter(a=>a.enVenta).map(a=>L('buy')+': '+label(a))];
+  $('f-motivo').innerHTML=opts.map(o=>`<option>${esc(o)}</option>`).join('');
+  $('sampleTag').hidden=!autos.some(a=>a.datosDeEjemplo);
+}
+function renderSheet(){
+  const a=car,rows=[['make',tx(a.marca)],['model',tx(a.modelo)],['year',a.anio],['color',tx(a.color)],['engine',tx(a.motor)],['trans',tx(a.transmision)],['miles',tx(a.kilometraje)]].filter(r=>r[1]!==''&&r[1]!=null);
+  const d=tx(a.descripcion);
+  $('sheet').innerHTML=`<div class="yr">${esc(a.anio)}</div><h2>${esc(name(a))}</h2>
+  <div class="status ${a.enVenta?'sale':''}"><b>${esc(a.enVenta?L('sale'):L('private'))}</b>${a.enVenta&&a.precio?`<span class="price">${esc(a.precio)}</span>`:''}</div>
+  <dl>${rows.map(r=>`<dt>${esc(L(r[0]))}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
+  ${d?`<p class="desc">${esc(d)}</p>`:''}
+  ${a.enVenta?`<a class="btn" href="#contacto" id="ask">${esc(L('ask'))}</a>`:`<a class="btn ghost" href="#sesiones">${esc(L('want'))}</a>`}
+  ${a.datosDeEjemplo?`<p class="note">${esc(L('sampleData'))}</p>`:''}`;
+  const ask=$('ask');if(ask)ask.onclick=()=>{$('f-motivo').value=L('buy')+': '+label(a)};
+}
+function renderPhotos(keep){
+  const f=car.fotos;
+  if(!f.length){reel.innerHTML=`<figure style="cursor:default"><div class="err" style="height:100%;display:grid;place-items:center;border:0">${esc(L('soon'))}</div></figure>`;thumbs.innerHTML='';$('capT').textContent='';$('capN').textContent='';return}
+  reel.innerHTML=f.map((p,i)=>`<figure data-i="${i}"><img src="${esc(p.src)}" alt="${esc(name(car)+(tx(p.titulo)?' – '+tx(p.titulo):''))}" ${i?'loading="lazy"':''}></figure>`).join('');
+  thumbs.innerHTML=f.map((p,i)=>`<button data-i="${i}" aria-label="${esc(L('photo')+' '+(i+1)+(tx(p.titulo)?': '+tx(p.titulo):''))}"><img src="${esc(p.src)}" alt="" loading="lazy"></button>`).join('');
+  idx=keep&&keep<f.length?keep:0;reel.scrollLeft=idx*reel.clientWidth;mark();
+}
+function mark(){
+  const f=car.fotos;if(!f.length)return;
+  $('capT').textContent=tx(f[idx].titulo);$('capN').textContent=`${idx+1} / ${f.length}`;
+  thumbs.querySelectorAll('button').forEach((b,i)=>{b.setAttribute('aria-current',i===idx);if(i===idx)b.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'})});
+  if(lb.classList.contains('open'))lbShow();
+}
+function go(i){
+  const n=car.fotos.length;if(!n)return;idx=(i+n)%n;
+  reel.scrollTo({left:idx*reel.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});mark();
+}
+function pick(id,push){
+  car=autos.find(a=>a.id===id)||autos[0];
+  renderCars();renderSheet();renderPhotos(0);
+  if(push&&location.hash!=='#'+car.id)history.replaceState(null,'','#'+car.id);
+}
+let st;reel.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(reel.scrollLeft/reel.clientWidth);if(i!==idx){idx=i;mark()}},90)});
+$('prev').onclick=()=>go(idx-1);$('next').onclick=()=>go(idx+1);
+thumbs.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+$('cars').onclick=e=>{const b=e.target.closest('.car');if(b)pick(b.dataset.id,true)};
+reel.onclick=e=>{if(e.target.closest('figure[data-i]'))openLb()};
+$('fs').onclick=openLb;
+function lbShow(){const p=car.fotos[idx];$('lbImg').src=p.src;$('lbImg').alt=name(car)+(tx(p.titulo)?' – '+tx(p.titulo):'');$('lbT').textContent=label(car);$('lbC').textContent=tx(p.titulo);$('lbNum').textContent=`${idx+1} / ${car.fotos.length}`}
+function openLb(){if(!car||!car.fotos.length)return;lb.classList.add('open');lbShow();try{const r=lb.requestFullscreen?.();if(r&&r.catch)r.catch(()=>{})}catch(e){}$('lbX').focus()}
+function closeLb(){lb.classList.remove('open');try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}$('fs').focus()}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&lb.classList.contains('open'))lb.classList.remove('open')});
+$('lbX').onclick=closeLb;$('lbP').onclick=()=>go(idx-1);$('lbN').onclick=()=>go(idx+1);
+let tx0=null;lb.addEventListener('touchstart',e=>{tx0=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{if(tx0==null)return;const d=e.changedTouches[0].clientX-tx0;if(Math.abs(d)>40)go(idx+(d<0?1:-1));tx0=null});
+document.addEventListener('keydown',e=>{
+  const open=lb.classList.contains('open');
+  if(e.key==='Escape'&&open){closeLb();return}
+  if(!car||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))return;
+  if(!(open||$('main').contains(document.activeElement)||document.activeElement===document.body))return;
+  if(e.key==='ArrowRight'){e.preventDefault();go(idx+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(idx-1)}
+});
+window.addEventListener('resize',()=>{if(car)reel.scrollLeft=idx*reel.clientWidth});
+window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(autos.some(a=>a.id===id)&&id!==car?.id)pick(id,false)});
+$('form').addEventListener('submit',e=>{e.preventDefault();
+  const t=`${L('waHi')} ${$('f-nombre').value} (${$('f-contacto').value}). ${L('waReason')}: ${$('f-motivo').value}. ${$('f-mensaje').value}`.trim();
+  const u='https://wa.me/19562206880?text='+encodeURIComponent(t);let w=null;try{w=window.open(u,'_blank','noopener')}catch(err){}
+  if(w)$('msg').textContent=L('waOk');else $('msg').innerHTML=L('waFail').replace('{u}',esc(u));
+});
+applyLang();
+fetch('autos.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  autos=(d.autos||[]).filter(a=>a&&a.id).map(a=>({...a,fotos:(Array.isArray(a.fotos)?a.fotos:[]).map(p=>typeof p==='string'?{src:p}:p).filter(p=>p&&p.src)})).filter(a=>a.fotos.length);
+  if(!autos.length){empty=true;showEmpty();return}
+  pick(location.hash.slice(1),false);renderPk();
+}).catch(()=>{$('main').innerHTML=`<div class="err">${esc(L('loadErr'))}</div>`});
+}
+</script>
+</body>
+</html>

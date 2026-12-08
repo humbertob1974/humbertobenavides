@@ -1,6 +1,6 @@
 (() => {
   const translations = new Map([
-    ["Firma", "Firm"], ["Método", "Method"], ["Situaciones", "Situations"], ["Servicios", "Services"], ["Filosofía", "Philosophy"], ["Contacto", "Contact"],
+    ["Firma", "Firm"], ["Método", "Method"], ["Situaciones", "Situations"], ["Servicios", "Services"], ["Filosofía", "Philosophy"], ["Contacto", "Contact"], ["Autos", "Cars"],
     ["Conversemos", "Let's talk"], ["Conversemos sobre su empresa", "Let's talk about your company"], ["Conozca IMPACT 0.1", "Discover IMPACT 0.1"],
     ["Asesoría de transformación empresarial", "Business transformation advisory"],
     ["Transformando empresas mediante", "Transforming companies through"], ["estrategia, liderazgo", "strategy, leadership"], ["e inteligencia artificial.", "and artificial intelligence."],
