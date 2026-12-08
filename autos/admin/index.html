@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Administrar autos</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0c0d;--panel:#151517;--line:#2a2a2e;--ink:#f2efe9;--mut:#a6a29b;--red:#e5412f;--ok:#7fb48a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:115%;letter-spacing:-.02em;line-height:1.1;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;min-height:60px}
+header a{color:var(--mut);font-size:15px}
+h1{font-size:clamp(28px,4vw,40px);margin:28px 0 6px}
+.sub{color:var(--mut);margin:0 0 24px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.full{grid-column:1/-1}
+label{display:grid;gap:6px;font-size:14px;color:var(--mut)}
+input,textarea,select{font:16px Inter,sans-serif;color:var(--ink);background:#0f0f11;border:1px solid #3a3a40;border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:90px;resize:vertical}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--red)}
+.check{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:#111;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid #55555c}
+.btn.danger{background:transparent;color:#ff8f80;border:1px solid #6b2b25}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.car:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.car{all:unset;cursor:pointer;display:grid;gap:6px;padding:8px 8px 12px;border:1px solid var(--line);border-radius:10px;background:#101012}
+.car:hover{border-color:#55555c}
+.car .ph{aspect-ratio:16/10;border-radius:6px;background:#1d1d20 center/cover no-repeat;display:grid;place-items:center;color:var(--mut);font-size:13px}
+.car b{font-size:15px;line-height:1.2}
+.car small{color:var(--mut);font-size:13px}
+.tag{color:#ff8f80}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:12px}
+.photo{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#101012;display:grid}
+.photo img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.photo .pb{padding:8px;display:grid;gap:6px}
+.photo input{min-height:38px;font-size:14px;padding:6px 8px}
+.photo .row button{all:unset;cursor:pointer;padding:6px 10px;border-radius:6px;border:1px solid var(--line);font-size:13px;color:var(--mut)}
+.photo .row button:hover{color:var(--ink)}
+.cover{font-size:12px;color:#111;background:var(--ink);border-radius:999px;padding:2px 8px;justify-self:start}
+.drop{border:2px dashed #3a3a40;border-radius:12px;padding:24px;text-align:center;color:var(--mut);cursor:pointer}
+.drop.on{border-color:var(--ink);color:var(--ink)}
+#status{position:sticky;bottom:0;background:#1d1d20;border-top:1px solid var(--line);padding:12px max(4vw,16px);font-size:15px;min-height:48px}
+#status.err{color:#ff8f80}#status.ok{color:var(--ok)}
+.steps{margin:0;padding-left:20px;color:#d8d4cc}
+.steps li{margin-bottom:6px}
+.note{font-size:13px;color:var(--mut)}
+[hidden]{display:none!important}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><strong>Administrar autos</strong><a href="../">Ver galería →</a></div></header>
+<main class="wrap">
+
+<section id="vLogin" hidden>
+  <h1>Conectar con su sitio</h1>
+  <p class="sub">Esta página guarda los cambios directamente en su sitio de GitHub. Solo funciona con su llave personal, que se queda guardada en este navegador.</p>
+  <div class="panel">
+    <h3 style="margin-bottom:12px">Crear la llave (una sola vez)</h3>
+    <ol class="steps">
+      <li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">github.com/settings/personal-access-tokens/new</a> con su cuenta de GitHub.</li>
+      <li>Nombre: <b>Galería de autos</b>. Vencimiento: el máximo que permita.</li>
+      <li>En <b>Repository access</b> elija <b>Only select repositories</b> y seleccione <b>humbertobenavides</b>.</li>
+      <li>En <b>Permissions → Repository permissions → Contents</b> elija <b>Read and write</b>.</li>
+      <li>Toque <b>Generate token</b>, copie la llave y péguela aquí abajo.</li>
+    </ol>
+  </div>
+  <form class="panel" id="fLogin">
+    <label>Llave de GitHub<input id="tok" type="password" autocomplete="off" required placeholder="github_pat_…"></label>
+    <div class="row" style="margin-top:14px"><button class="btn" type="submit">Conectar</button></div>
+  </form>
+</section>
+
+<section id="vList" hidden>
+  <h1>Sus autos</h1>
+  <p class="sub">Un auto aparece en la galería en cuanto tiene al menos una foto. Los cambios se ven en el sitio en unos minutos.</p>
+  <div class="row" style="margin-bottom:18px"><button class="btn" id="bNew">+ Agregar auto</button><button class="btn ghost" id="bOut">Desconectar este navegador</button></div>
+  <div class="cars" id="cars"></div>
+</section>
+
+<section id="vEdit" hidden>
+  <h1 id="eTitle">Nuevo auto</h1>
+  <p class="sub" id="eSub"></p>
+  <form id="fCar">
+    <div class="panel grid">
+      <label>Marca<input id="c-marca" required placeholder="Ford"></label>
+      <label>Modelo<input id="c-modelo" required placeholder="Mustang Fastback"></label>
+      <label>Año<input id="c-anio" type="number" min="1900" max="2100" required placeholder="1967"></label>
+      <label>Motor<input id="c-motor" placeholder="V8 289 ci"></label>
+      <label>Color (inglés)<input id="c-color-en" placeholder="Candy Apple Red"></label>
+      <label>Color (español)<input id="c-color-es" placeholder="Rojo Candy Apple"></label>
+      <label>Transmisión (inglés)<input id="c-trans-en" placeholder="4-speed manual"></label>
+      <label>Transmisión (español)<input id="c-trans-es" placeholder="Manual de 4 velocidades"></label>
+      <label>Kilometraje<input id="c-km" placeholder="68,400 mi"></label>
+      <div></div>
+      <label class="full">Descripción (inglés)<textarea id="c-desc-en"></textarea></label>
+      <label class="full">Descripción (español)<textarea id="c-desc-es"></textarea></label>
+      <label class="check"><input type="checkbox" id="c-venta"> Está en venta</label>
+      <label id="lPrecio">Precio<input id="c-precio" placeholder="$85,000 USD"></label>
+    </div>
+    <div class="panel">
+      <h3>Fotos</h3>
+      <p class="note">La primera es la portada. Las fotos se reducen a 2400 px y se guardan como JPG antes de subirse.</p>
+      <div class="drop" id="drop" tabindex="0" role="button">Toque aquí para elegir fotos, o arrástrelas a este recuadro</div>
+      <input type="file" id="files" accept="image/*" multiple hidden>
+      <div class="photos" id="photos"></div>
+    </div>
+    <div class="row" style="margin-bottom:28px">
+      <button class="btn" type="submit" id="bSave">Guardar y publicar</button>
+      <button class="btn ghost" type="button" id="bCancel">Volver</button>
+      <button class="btn danger" type="button" id="bDel">Borrar auto</button>
+    </div>
+  </form>
+</section>
+</main>
+<div id="status" role="status"></div>
+
+<script>
+{
+const OWNER='humbertob1974',REPO='humbertobenavides',BR='main',JSON_PATH='autos/autos.json',IMG_DIR='autos/img/';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let token='';try{token=localStorage.getItem('autos-admin-token')||''}catch(e){}
+let data=null,cur=null,photos=[],removed=[],busy=false;
+const say=(t,k)=>{const s=$('status');s.textContent=t;s.className=k||''};
+const show=v=>['vLogin','vList','vEdit'].forEach(x=>$(x).hidden=x!==v);
+const tx=(v,l)=>v&&typeof v==='object'?(v[l]??''):(v??'');
+const RAW='https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/'+BR+'/autos/';
+const enc=p=>p.split('/').map(encodeURIComponent).join('/');
+async function gh(path,opt={}){
+  const r=await fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+path,{...opt,headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+token,...(opt.body?{'Content-Type':'application/json'}:{})}});
+  if(r.status===401||r.status===403){const e=new Error('auth');e.code=r.status;throw e}
+  if(!r.ok&&r.status!==404){throw new Error('GitHub '+r.status)}
+  return r.status===404?null:r.json();
+}
+const b64utf8=s=>{const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=0x8000)o+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(o)};
+const utf8b64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+async function loadData(){
+  const f=await gh('/contents/'+enc(JSON_PATH)+'?ref='+BR+'&t='+Date.now());
+  if(!f)return {sha:null,json:{autos:[]}};
+  return {sha:f.sha,json:JSON.parse(utf8b64(f.content))};
+}
+async function saveData(msg){
+  const fresh=await loadData();
+  const json={...fresh.json,autos:data.json.autos};
+  await gh('/contents/'+enc(JSON_PATH),{method:'PUT',body:JSON.stringify({message:msg,content:b64utf8(JSON.stringify(json,null,2)+'\n'),branch:BR,...(fresh.sha?{sha:fresh.sha}:{})})});
+}
+function blobB64(blob){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(blob)})}
+async function shrink(file){
+  let src;
+  try{src=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){
+    src=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('img'));i.src=URL.createObjectURL(file)});
+  }
+  const w=src.width,h=src.height,k=Math.min(1,2400/Math.max(w,h));
+  const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);
+  c.getContext('2d').drawImage(src,0,0,c.width,c.height);
+  return await new Promise(r=>c.toBlob(r,'image/jpeg',.85));
+}
+const slug=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+
+function renderList(){
+  const a=data.json.autos||[];
+  $('cars').innerHTML=a.length?a.map((c,i)=>{const f=(c.fotos||[])[0];const src=f?(typeof f==='string'?f:f.src):'';
+    return `<button class="car" data-i="${i}"><span class="ph" style="${src?`background-image:url('${esc(RAW+src)}')`:''}">${src?'':'Sin fotos: no se muestra'}</span><b>${esc(tx(c.marca,'es'))} ${esc(tx(c.modelo,'es'))}</b><small>${esc(c.anio)} · ${(c.fotos||[]).length} fotos ${c.enVenta?'· <span class="tag">En venta</span>':''}</small></button>`}).join('')
+    :'<p class="note">Todavía no hay autos. Toque "Agregar auto" para empezar.</p>';
+}
+function renderPhotos(){
+  $('photos').innerHTML=photos.map((p,i)=>`<div class="photo"><img src="${esc(p.preview||(RAW+p.src))}" alt=""><div class="pb">${i===0?'<span class="cover">Portada</span>':''}
+   <input data-i="${i}" data-k="en" value="${esc(p.en)}" placeholder="Título en inglés (opcional)"><input data-i="${i}" data-k="es" value="${esc(p.es)}" placeholder="Título en español (opcional)">
+   <div class="row"><button type="button" data-a="up" data-i="${i}" ${i?'':'disabled'}>← Antes</button><button type="button" data-a="down" data-i="${i}">Después →</button><button type="button" data-a="del" data-i="${i}">Quitar</button></div></div></div>`).join('');
+}
+function edit(i){
+  cur=i;removed=[];const c=i==null?{}:data.json.autos[i];
+  $('eTitle').textContent=i==null?'Nuevo auto':`${tx(c.marca,'es')} ${tx(c.modelo,'es')}`;
+  $('eSub').textContent=i==null?'Llene los datos, agregue fotos y toque Guardar y publicar.':'Cambie lo que necesite y toque Guardar y publicar.';
+  $('c-marca').value=tx(c.marca,'es')||tx(c.marca,'en');$('c-modelo').value=tx(c.modelo,'es')||tx(c.modelo,'en');$('c-anio').value=c.anio??'';$('c-motor').value=tx(c.motor,'en')||'';
+  $('c-color-en').value=tx(c.color,'en');$('c-color-es').value=tx(c.color,'es');$('c-trans-en').value=tx(c.transmision,'en');$('c-trans-es').value=tx(c.transmision,'es');
+  $('c-km').value=tx(c.kilometraje,'en');$('c-desc-en').value=tx(c.descripcion,'en');$('c-desc-es').value=tx(c.descripcion,'es');
+  $('c-venta').checked=!!c.enVenta;$('c-precio').value=c.precio||'';$('lPrecio').hidden=!c.enVenta;
+  photos=(c.fotos||[]).map(f=>typeof f==='string'?{src:f,en:'',es:''}:{src:f.src,en:tx(f.titulo,'en'),es:tx(f.titulo,'es')});
+  $('bDel').hidden=i==null;renderPhotos();show('vEdit');say('');scrollTo(0,0);
+}
+function addFiles(list){
+  for(const f of list){if(!f.type.startsWith('image/')&&!/\.(heic|heif)$/i.test(f.name))continue;photos.push({file:f,preview:URL.createObjectURL(f),en:'',es:''})}
+  renderPhotos();
+}
+const both=(en,es)=>{en=en.trim();es=es.trim();return !en&&!es?'':(en===es||!es?en:!en?es:{en,es})};
+
+async function save(e){
+  e.preventDefault();if(busy)return;busy=true;$('bSave').disabled=true;
+  try{
+    const marca=$('c-marca').value.trim(),modelo=$('c-modelo').value.trim(),anio=+$('c-anio').value;
+    const old=cur==null?null:data.json.autos[cur];
+    let id=old?.id||slug(`${modelo}-${anio}`)||('auto-'+Date.now());
+    if(!old)while(data.json.autos.some(a=>a.id===id))id+='-2';
+    const fotos=[];let n=0;const total=photos.filter(p=>p.file).length;
+    for(const p of photos){
+      let src=p.src;
+      if(p.file){n++;say(`Subiendo foto ${n} de ${total}…`);
+        const blob=await shrink(p.file);
+        src=IMG_DIR+id+'-'+Date.now().toString(36)+'-'+n+'.jpg';
+        await gh('/contents/'+enc(src),{method:'PUT',body:JSON.stringify({message:`Foto de ${marca} ${modelo} ${anio}`,content:await blobB64(blob),branch:BR})});
+        p.src=src;delete p.file;
+      }
+      const t=both(p.en,p.es);fotos.push(t?{src,titulo:t}:{src});
+    }
+    const car={...(old||{}),id,marca,modelo,anio,color:both($('c-color-en').value,$('c-color-es').value),motor:$('c-motor').value.trim(),
+      transmision:both($('c-trans-en').value,$('c-trans-es').value),kilometraje:$('c-km').value.trim(),enVenta:$('c-venta').checked,
+      precio:$('c-venta').checked?$('c-precio').value.trim():'',descripcion:both($('c-desc-en').value,$('c-desc-es').value),fotos,datosDeEjemplo:false};
+    say('Guardando datos…');
+    if(cur==null){data.json.autos.push(car);cur=data.json.autos.length-1}else data.json.autos[cur]=car;
+    await saveData(`${old?'Actualizar':'Agregar'} ${marca} ${modelo} ${anio}`);
+    for(const src of removed)await delFile(src);removed=[];
+    data=await loadData();renderList();edit(cur);
+    say(fotos.length?'Guardado. Se verá en la galería en unos minutos.':'Guardado. Este auto no aparecerá en la galería hasta que tenga fotos.','ok');
+  }catch(err){fail(err)}finally{busy=false;$('bSave').disabled=false}
+}
+async function delFile(src){try{const f=await gh('/contents/'+enc(src)+'?ref='+BR);if(f)await gh('/contents/'+enc(src),{method:'DELETE',body:JSON.stringify({message:'Quitar foto',sha:f.sha,branch:BR})})}catch(e){}}
+function fail(err){
+  if(err.message==='auth'){say('GitHub no aceptó la llave. Revise que tenga permiso Contents: Read and write sobre humbertobenavides, o cree una nueva.','err')}
+  else if(err.message==='img'){say('No se pudo leer una de las fotos. Pruebe exportarla como JPG.','err')}
+  else say('No se pudo guardar: '+err.message+'. Intente de nuevo.','err');
+}
+async function start(){
+  if(!token){show('vLogin');return}
+  say('Cargando…');
+  try{data=await loadData();renderList();show('vList');say('')}
+  catch(err){if(err.message==='auth'){token='';try{localStorage.removeItem('autos-admin-token')}catch(e){}show('vLogin')}fail(err)}
+}
+$('fLogin').onsubmit=e=>{e.preventDefault();token=$('tok').value.trim();try{localStorage.setItem('autos-admin-token',token)}catch(e){}$('tok').value='';start()};
+$('bOut').onclick=()=>{token='';try{localStorage.removeItem('autos-admin-token')}catch(e){}show('vLogin');say('Desconectado. La llave se borró de este navegador.')};
+$('bNew').onclick=()=>edit(null);
+$('cars').onclick=e=>{const b=e.target.closest('.car');if(b)edit(+b.dataset.i)};
+$('bCancel').onclick=()=>{renderList();show('vList');say('')};
+$('bDel').onclick=async()=>{
+  if(busy||cur==null)return;const c=data.json.autos[cur];
+  if($('bDel').dataset.confirm!=='1'){$('bDel').dataset.confirm='1';$('bDel').textContent='Toque otra vez para borrar';setTimeout(()=>{$('bDel').dataset.confirm='';$('bDel').textContent='Borrar auto'},4000);return}
+  busy=true;try{say('Borrando…');const srcs=(c.fotos||[]).map(f=>typeof f==='string'?f:f.src);
+    data.json.autos.splice(cur,1);await saveData(`Borrar ${tx(c.marca,'es')} ${tx(c.modelo,'es')} ${c.anio}`);
+    for(const s of srcs)if(s.startsWith(IMG_DIR))await delFile(s);
+    data=await loadData();renderList();show('vList');say('Auto borrado.','ok')}catch(err){fail(err)}finally{busy=false;$('bDel').dataset.confirm='';$('bDel').textContent='Borrar auto'}
+};
+$('c-venta').onchange=()=>{$('lPrecio').hidden=!$('c-venta').checked};
+$('fCar').onsubmit=save;
+const drop=$('drop');
+drop.onclick=()=>$('files').click();drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('files').click()}};
+$('files').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('on')};drop.ondragleave=()=>drop.classList.remove('on');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('on');addFiles(e.dataTransfer.files)};
+$('photos').oninput=e=>{const t=e.target;if(t.dataset.k)photos[+t.dataset.i][t.dataset.k]=t.value};
+$('photos').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const i=+b.dataset.i;
+  if(b.dataset.a==='up'&&i>0)[photos[i-1],photos[i]]=[photos[i],photos[i-1]];
+  if(b.dataset.a==='down'&&i<photos.length-1)[photos[i+1],photos[i]]=[photos[i],photos[i+1]];
+  if(b.dataset.a==='del'){const p=photos.splice(i,1)[0];if(p.src&&!p.file)removed.push(p.src)}
+  renderPhotos()};
+start();
+}
+</script>
+</body>
+</html>

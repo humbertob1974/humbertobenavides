@@ -1,5 +1,9 @@
 # Cómo subir fotos y editar los autos
 
+**Forma fácil:** abra **humbertobenavides.com/autos/admin**. Ahí agrega autos, sube fotos (se reducen solas) y marca cuáles están en venta. La primera vez le pide una llave de GitHub y le explica cómo crearla.
+
+Lo de abajo es la forma manual, por si algún día la necesita.
+
 La galería vive en la carpeta `autos/` de su sitio (humbertobenavides.com/autos).
 Todo se hace desde el navegador en GitHub, sin instalar nada. Cada cambio aparece en el sitio en 1 a 2 minutos.
 
