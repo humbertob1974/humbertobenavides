@@ -51,8 +51,9 @@ nav ul a{text-decoration:none;color:var(--mut)}nav ul a:hover{color:var(--ink)}
 .stage{position:relative;background:#000;border-radius:12px;overflow:hidden}
 .reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:16/10}
 .reel::-webkit-scrollbar{display:none}
-.reel figure{flex:0 0 100%;margin:0;scroll-snap-align:center;cursor:zoom-in}
-.reel img{width:100%;height:100%;object-fit:cover;display:block}
+.reel figure{flex:0 0 100%;margin:0;scroll-snap-align:center;cursor:zoom-in;position:relative;overflow:hidden;background:#000}
+.reel img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+.reel img.bk{position:absolute;inset:0;object-fit:cover;filter:blur(28px) brightness(.45);transform:scale(1.15)}
 .ctl{position:absolute;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:0;background:rgba(10,10,11,.6);color:#fff;font-size:22px;cursor:pointer;backdrop-filter:blur(6px)}
 .ctl:hover{background:rgba(10,10,11,.85)}
 .prev{left:14px;top:50%;translate:0 -50%}.next{right:14px;top:50%;translate:0 -50%}
@@ -244,7 +245,7 @@ function renderSheet(){
 function renderPhotos(keep){
   const f=car.fotos;
   if(!f.length){reel.innerHTML=`<figure style="cursor:default"><div class="err" style="height:100%;display:grid;place-items:center;border:0">${esc(L('soon'))}</div></figure>`;thumbs.innerHTML='';$('capT').textContent='';$('capN').textContent='';return}
-  reel.innerHTML=f.map((p,i)=>`<figure data-i="${i}"><img src="${esc(p.src)}" alt="${esc(name(car)+(tx(p.titulo)?' – '+tx(p.titulo):''))}" ${i?'loading="lazy"':''}></figure>`).join('');
+  reel.innerHTML=f.map((p,i)=>`<figure data-i="${i}"><img class="bk" src="${esc(p.src)}" alt="" aria-hidden="true" ${i?'loading="lazy"':''}><img src="${esc(p.src)}" alt="${esc(name(car)+(tx(p.titulo)?' – '+tx(p.titulo):''))}" ${i?'loading="lazy"':''}></figure>`).join('');
   thumbs.innerHTML=f.map((p,i)=>`<button data-i="${i}" aria-label="${esc(L('photo')+' '+(i+1)+(tx(p.titulo)?': '+tx(p.titulo):''))}"><img src="${esc(p.src)}" alt="" loading="lazy"></button>`).join('');
   idx=keep&&keep<f.length?keep:0;reel.scrollLeft=idx*reel.clientWidth;mark();
 }
