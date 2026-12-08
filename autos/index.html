@@ -79,6 +79,10 @@ dt{color:var(--mut);padding-right:16px}dd{text-align:right}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:0;background:var(--ink);color:#111;font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid #55555c}
 .sheet .btn{width:100%}
+.btn.cta{min-height:60px;gap:10px;padding:10px 24px;font-size:17px;font-weight:700;line-height:1.25;text-align:center;background:var(--red);color:#fff;box-shadow:0 8px 24px -8px color-mix(in srgb,var(--red) 70%,transparent);transition:transform .15s,box-shadow .15s,background .15s}
+.btn.cta:hover{background:#f25542;transform:translateY(-2px);box-shadow:0 12px 28px -8px color-mix(in srgb,var(--red) 80%,transparent)}
+.btn.cta svg{width:22px;height:22px;flex:none}
+.sheet .btn.cta{margin-top:4px}
 .band{border-top:1px solid var(--line);padding:clamp(36px,5vw,72px) 0}
 .band h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:10px;text-wrap:balance}
 .lead{color:var(--mut);max-width:62ch;margin:0 0 28px}
@@ -248,7 +252,7 @@ function renderSheet(){
   <div class="status ${a.enVenta?'sale':''}"><b>${esc(a.enVenta?L('sale'):L('private'))}</b>${a.enVenta&&a.precio?`<span class="price">${esc(a.precio)}</span>`:''}</div>
   <dl>${rows.map(r=>`<dt>${esc(L(r[0]))}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
   ${d?`<p class="desc">${esc(d)}</p>`:''}
-  ${a.enVenta?`<a class="btn" href="#contacto" id="ask">${esc(L('ask'))}</a>`:`<a class="btn ghost" href="#sesiones">${esc(L('want'))}</a>`}
+  ${a.enVenta?`<a class="btn" href="#contacto" id="ask">${esc(L('ask'))}</a>`:`<a class="btn cta" href="#sesiones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>${esc(L('want'))}</a>`}
   ${a.datosDeEjemplo?`<p class="note">${esc(L('sampleData'))}</p>`:''}`;
   const ask=$('ask');if(ask)ask.onclick=()=>{$('f-motivo').value=L('buy')+': '+label(a)};
 }
