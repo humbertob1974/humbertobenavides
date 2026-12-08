@@ -101,11 +101,11 @@ textarea{min-height:110px;resize:vertical}
 #msg{grid-column:1/-1;font-size:15px;color:var(--ok);margin:0}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-.lb{position:fixed;inset:0;z-index:50;background:#000;display:none;grid-template-rows:auto minmax(0,1fr) auto}
+.lb{position:fixed;inset:0;width:100%;height:100%;height:100dvh;z-index:50;background:#000;display:none;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
 .lb.open{display:grid}
 .lb header,.lb .lbcap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;font-size:15px}
-.lb .lbimg{position:relative;display:grid;place-items:center;min-height:0}
-.lb .lbimg img{max-width:100%;max-height:100%;object-fit:contain}
+.lb .lbimg{position:relative;min-height:0;overflow:hidden}
+.lb .lbimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .lb .ctl{position:absolute}
 .lb .x{position:static;font-size:20px}
 .err{padding:40px;border:1px dashed var(--line);border-radius:12px;color:var(--mut)}
