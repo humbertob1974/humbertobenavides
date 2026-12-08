@@ -101,5 +101,38 @@
       ],
       "datosDeEjemplo": false
     }
+  ],
+  "paquetes": [
+    {
+      "id": "atardecer",
+      "titulo": {
+        "en": "Sunset on location",
+        "es": "Locación al atardecer"
+      },
+      "precio": "$325 USD",
+      "descripcion": {
+        "en": "Outdoor session at golden hour. 30 edited photos.",
+        "es": "Sesión en exterior a la hora dorada. 30 fotos editadas."
+      },
+      "fotos": [
+        "img/4c-spider-2015-mxf8nwmi-18.jpg",
+        "img/4c-spider-2015-mxf8o5pp-23.jpg",
+        "img/4c-spider-2015-mxf8na8r-6.jpg",
+        "img/4c-spider-2015-mxf8nzz6-20.jpg"
+      ]
+    },
+    {
+      "id": "detalle",
+      "titulo": {
+        "en": "Detail and sale",
+        "es": "Detalle y venta"
+      },
+      "precio": "$250 USD",
+      "descripcion": {
+        "en": "Interior, engine, wheels and paperwork. Made for sale listings and appraisals.",
+        "es": "Interior, motor, rines y documentos. Pensado para anuncios de venta y avalúos."
+      },
+      "fotos": []
+    }
   ]
 }
