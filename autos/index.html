@@ -85,6 +85,11 @@ dt{color:var(--mut);padding-right:16px}dd{text-align:right}
 .pk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .pk article{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .pk img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.pk .pkt{display:flex;gap:6px;overflow-x:auto;padding:8px 8px 0}
+.pk .pkt button{all:unset;cursor:pointer;flex:0 0 64px;aspect-ratio:16/10;border-radius:4px;overflow:hidden;opacity:.55;outline:2px solid transparent;outline-offset:1px}
+.pk .pkt button[aria-current=true]{opacity:1;outline-color:var(--ink)}
+.pk .pkt button:focus-visible{outline-color:var(--ink)}
+.pk .pkt img{aspect-ratio:auto;height:100%}
 .pk div{padding:18px 20px 22px;display:grid;gap:8px;flex:1}
 .pk h3{font-size:21px}
 .pk p{margin:0;color:var(--mut);font-size:15px}
@@ -219,10 +224,15 @@ function applyLang(){
   if(empty)showEmpty();
   if(car){renderCars();renderSheet();renderPhotos(idx)}
 }
+let paq=null;
+const nsrc=x=>String(x||'').replace(/^\/?autos\//,'');
 function renderPk(){
-  const pics=autos.flatMap(a=>a.fotos.map(p=>p.src));
-  $('pk').innerHTML=L('pk').map((k,i)=>`<article>${pics.length?`<img src="${esc(pics[(i*3)%pics.length])}" alt="" loading="lazy">`:''}<div><h3>${esc(k[0])}</h3><p>${esc(k[2])}</p><span class="disp">${esc(k[1])}</span></div></article>`).join('');
+  let list;
+  if(paq)list=paq.map(p=>({t:tx(p.titulo),pr:tx(p.precio),d:tx(p.descripcion),f:(Array.isArray(p.fotos)?p.fotos:[]).map(nsrc).filter(Boolean)}));
+  else{const pics=autos.flatMap(a=>a.fotos.map(p=>p.src));list=L('pk').map((k,i)=>({t:k[0],pr:k[1],d:k[2],f:pics.length?[pics[(i*3)%pics.length]]:[]}))}
+  $('pk').innerHTML=list.map((k,i)=>`<article data-p="${i}">${k.f.length?`<img class="pkm" src="${esc(k.f[0])}" alt="" loading="lazy">`:''}${k.f.length>1?`<div class="pkt">${k.f.map((f,j)=>`<button type="button" data-src="${esc(f)}" aria-current="${j===0}" aria-label="${esc(L('photo')+' '+(j+1))}"><img src="${esc(f)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}<div><h3>${esc(k.t)}</h3><p>${esc(k.d)}</p>${k.pr?`<span class="disp">${esc(k.pr)}</span>`:''}</div></article>`).join('');
 }
+$('pk').onclick=e=>{const b=e.target.closest('.pkt button');if(!b)return;const a=b.closest('article');a.querySelector('.pkm').src=b.dataset.src;a.querySelectorAll('.pkt button').forEach(x=>x.setAttribute('aria-current',x===b))};
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem('autos-lang',lang)}catch(e){}applyLang()});
 
 function renderCars(){
@@ -293,6 +303,7 @@ $('form').addEventListener('submit',e=>{e.preventDefault();
 });
 applyLang();
 fetch('autos.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  if(Array.isArray(d.paquetes)&&d.paquetes.length)paq=d.paquetes;
   autos=(d.autos||[]).filter(a=>a&&a.id).map(a=>({...a,fotos:(Array.isArray(a.fotos)?a.fotos:[]).map(p=>typeof p==='string'?{src:p}:p).filter(p=>p&&p.src).map(p=>({...p,src:String(p.src).replace(/^\/?autos\//,'')}))})).filter(a=>a.fotos.length);
   if(!autos.length){empty=true;showEmpty();return}
   pick(location.hash.slice(1),false);renderPk();

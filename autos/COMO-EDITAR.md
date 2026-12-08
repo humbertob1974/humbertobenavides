@@ -1,6 +1,6 @@
 # Cómo subir fotos y editar los autos
 
-**Forma fácil:** abra **humbertobenavides.com/autos/admin**. Ahí agrega autos, sube fotos (se reducen solas) y marca cuáles están en venta. La primera vez le pide una llave de GitHub y le explica cómo crearla.
+**Forma fácil:** abra **humbertobenavides.com/autos/admin**. Ahí agrega autos, sube fotos (se reducen solas) y marca cuáles están en venta. En la sección **Paquetes de sesión** cambia nombre, precio y descripción de cada paquete y elige qué fotos se muestran en cada uno. La primera vez le pide una llave de GitHub y le explica cómo crearla.
 
 Lo de abajo es la forma manual, por si algún día la necesita.
 
