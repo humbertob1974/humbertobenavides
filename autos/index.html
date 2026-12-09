@@ -108,6 +108,12 @@ label{display:grid;gap:6px;font-size:14px;color:var(--mut)}
 input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid #3a3a40;border-radius:8px;padding:11px 12px;min-height:46px;width:100%}
 textarea{min-height:110px;resize:vertical}
 #msg{grid-column:1/-1;font-size:15px;color:var(--ok);margin:0}
+.via{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.via legend{font-size:14px;color:var(--mut);margin-bottom:6px;padding:0}
+.via .opt{display:flex;align-items:center;gap:10px;flex:1 1 220px;padding:12px 14px;border:1px solid #3a3a40;border-radius:10px;background:var(--panel);color:var(--ink);cursor:pointer;font-size:15px}
+.via .opt:has(input:checked){border-color:var(--ink)}
+.via input{width:20px;height:20px;min-height:0;accent-color:var(--red);flex:none}
+.via small{color:var(--mut);font-size:13px;overflow-wrap:anywhere}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .lb{position:fixed;inset:0;width:100%;height:100%;height:100dvh;z-index:50;background:#000;display:none;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
@@ -170,7 +176,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <label><span data-t="fContact">Email or phone</span><input id="f-contacto" required></label>
     <label class="full"><span data-t="fReason">Reason</span><select id="f-motivo"></select></label>
     <label class="full"><span data-t="fMsg">Message</span><textarea id="f-mensaje"></textarea></label>
-    <div><button class="btn" type="submit" data-t="fSend">Send via WhatsApp</button></div>
+    <fieldset class="full via" id="viaBox"><legend data-t="fVia">How would you like to reach us?</legend>
+      <label class="opt"><input type="radio" name="via" value="wa" checked><span><b>WhatsApp</b> <small data-t="fFast">faster</small></span></label>
+      <label class="opt"><input type="radio" name="via" value="mail"><span><b>Email</b> <small>humberto@humbertobenavides.com</small></span></label>
+    </fieldset>
+    <div><button class="btn" type="submit" id="fSendBtn">Send via WhatsApp</button></div>
     <p id="msg" role="status"></p>
   </form>
 </div></section>
@@ -188,24 +198,25 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 const T={
 en:{brandSub:'· Cars',navHome:'Benavides Trusted Advisors',navCol:'Collection',navSes:'Photo sessions',navCon:'Contact',h1:'The family collection',intro:'Cars photographed on location. Pick a car, browse its photos and open any of them full screen.',sample:'Sample photos and details',
  sesH:'Photo sessions for your car',sesLead:'The same photos you see in this gallery, now for your car: on location or at sunset. Great for selling, insurance, social media, or simply a keepsake done right.',pkNote:'Sample packages and prices, to be adjusted.',
- conH:'Contact',conLead:'Ask about a car for sale or book a session. Your message opens in WhatsApp, ready to send.',fName:'Name',fContact:'Email or phone',fReason:'Reason',fMsg:'Message',fSend:'Send via WhatsApp',foot:'Benavides De La Fuente Collection',
+ conH:'Contact',conLead:'Ask about a car for sale or book a session. Choose WhatsApp or email; your message opens ready to send.',fName:'Name',fContact:'Email or phone',fReason:'Reason',fMsg:'Message',fSend:'Send via WhatsApp',fSendMail:'Send by email',fVia:'How would you like to reach us?',fFast:'faster',foot:'Benavides De La Fuente Collection',
  pick:'Choose a car',photos:'Car photos',thumbs:'Thumbnails',prev:'Previous photo',next:'Next photo',full:'View full screen',close:'Close',photo:'Photo',
  sale:'For sale',col:'Collection',private:'Private collection · not for sale',ask:'Ask about this car',want:'I want photos like these of my car',sampleData:'Sample details.',soon:'Photos coming soon',
  make:'Make',model:'Model',year:'Year',color:'Color',engine:'Engine',trans:'Transmission',miles:'Mileage',session:'Photo session',buy:'Purchase',
- waHi:'Hi Humberto, this is',waReason:'Reason',waOk:'WhatsApp opened with your message ready to send.',waFail:'If WhatsApp did not open, <a href="{u}" target="_blank" rel="noreferrer">tap here</a> or call +1 956 220 6880.',loadErr:'The car list (autos.json) could not be loaded.',empty:'The collection is being photographed. New cars will appear here soon.',
+ waHi:'Hi Humberto, this is',waReason:'Reason',waOk:'WhatsApp opened with your message ready to send.',mailOk:'Your email app should open with the message ready. If it did not, <a href="{u}">tap here</a> or write to <a href="mailto:{m}">{m}</a>.',waFail:'If WhatsApp did not open, <a href="{u}" target="_blank" rel="noreferrer">tap here</a> or call +1 956 220 6880.',loadErr:'The car list (autos.json) could not be loaded.',empty:'The collection is being photographed. New cars will appear here soon.',
  pk:[['Sunset on location','$550 USD','Outdoor session at golden hour. 30 edited photos.'],['Detail and sale','$250 USD','Interior, engine, wheels and paperwork. Made for sale listings and appraisals.']],
  steps:[['Booking','We pick the date, package and location.'],['Prep','We check the car is clean and detailed.'],['Session','Professional photography.'],['Delivery','Private online gallery and high-resolution files.']]},
 es:{brandSub:'· Autos',navHome:'Benavides Trusted Advisors',navCol:'Colección',navSes:'Sesiones fotográficas',navCon:'Contacto',h1:'La colección de la familia',intro:'Autos fotografiados en locación. Elija un auto, recorra sus fotos y abra cualquiera en pantalla completa.',sample:'Fotos y datos de muestra',
  sesH:'Sesiones fotográficas para su auto',sesLead:'Las mismas fotos que ve en esta galería, ahora para su auto: en locación o al atardecer. Ideal para venta, seguros, redes sociales o simplemente para tener el recuerdo bien hecho.',pkNote:'Paquetes y precios de ejemplo, para ajustar.',
- conH:'Contacto',conLead:'Para preguntar por un auto en venta o agendar una sesión. Su mensaje se abre en WhatsApp, listo para enviar.',fName:'Nombre',fContact:'Correo o teléfono',fReason:'Motivo',fMsg:'Mensaje',fSend:'Enviar por WhatsApp',foot:'Colección Benavides De La Fuente',
+ conH:'Contacto',conLead:'Para preguntar por un auto en venta o agendar una sesión. Elija WhatsApp o correo; su mensaje se abre listo para enviar.',fName:'Nombre',fContact:'Correo o teléfono',fReason:'Motivo',fMsg:'Mensaje',fSend:'Enviar por WhatsApp',fSendMail:'Enviar por correo',fVia:'¿Cómo prefiere contactarnos?',fFast:'más rápido',foot:'Colección Benavides De La Fuente',
  pick:'Elegir auto',photos:'Fotos del auto',thumbs:'Miniaturas',prev:'Foto anterior',next:'Foto siguiente',full:'Ver en pantalla completa',close:'Cerrar',photo:'Foto',
  sale:'En venta',col:'Colección',private:'Colección privada · no está en venta',ask:'Preguntar por este auto',want:'Quiero fotos así de mi auto',sampleData:'Datos de muestra.',soon:'Fotos próximamente',
  make:'Marca',model:'Modelo',year:'Año',color:'Color',engine:'Motor',trans:'Transmisión',miles:'Kilometraje',session:'Sesión fotográfica',buy:'Compra',
- waHi:'Hola Humberto, soy',waReason:'Motivo',waOk:'Se abrió WhatsApp con su mensaje listo para enviar.',waFail:'Si WhatsApp no se abrió, <a href="{u}" target="_blank" rel="noreferrer">toque aquí</a> o llame al +1 956 220 6880.',loadErr:'No se pudo cargar la lista de autos (autos.json).',empty:'La colección se está fotografiando. Muy pronto aparecerán aquí los autos.',
+ waHi:'Hola Humberto, soy',waReason:'Motivo',waOk:'Se abrió WhatsApp con su mensaje listo para enviar.',mailOk:'Debe abrirse su programa de correo con el mensaje listo. Si no se abrió, <a href="{u}">toque aquí</a> o escriba a <a href="mailto:{m}">{m}</a>.',waFail:'Si WhatsApp no se abrió, <a href="{u}" target="_blank" rel="noreferrer">toque aquí</a> o llame al +1 956 220 6880.',loadErr:'No se pudo cargar la lista de autos (autos.json).',empty:'La colección se está fotografiando. Muy pronto aparecerán aquí los autos.',
  pk:[['Locación al atardecer','$550 USD','Sesión en exterior a la hora dorada. 30 fotos editadas.'],['Detalle y venta','$250 USD','Interior, motor, rines y documentos. Pensado para anuncios de venta y avalúos.']],
  steps:[['Agenda','Elegimos fecha, paquete y locación.'],['Preparación','Revisamos limpieza y detalles del auto.'],['Sesión','Fotografía profesional.'],['Entrega','Galería privada en línea y archivos en alta resolución.']]}
 };
 const $=id=>document.getElementById(id);
+const MAIL='humberto@humbertobenavides.com';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let lang='en';try{if(localStorage.getItem('autos-lang')==='es')lang='es'}catch(e){}
 const L=k=>T[lang][k];
@@ -224,14 +235,14 @@ function applyLang(){
   [['prev','prev'],['next','next'],['fs','full'],['lbP','prev'],['lbN','next'],['lbX','close']].forEach(([id,k])=>$(id).setAttribute('aria-label',L(k)));
   renderPk();
   $('steps').innerHTML=L('steps').map(s=>`<li><b>${esc(s[0])}</b>${esc(s[1])}</li>`).join('');
-  $('msg').textContent='';
+  $('msg').textContent='';setSend();
   if(empty)showEmpty();
   if(car){renderCars();renderSheet();renderPhotos(idx)}
 }
 let paq=null;
 const nsrc=x=>String(x||'').replace(/^\/?autos\//,'');
 function renderPk(){
-  let list;
+  let list;const pn=document.querySelector('[data-t=pkNote]');if(pn)pn.hidden=!!paq;
   if(paq)list=paq.map(p=>({t:tx(p.titulo),pr:tx(p.precio),d:tx(p.descripcion),f:(Array.isArray(p.fotos)?p.fotos:[]).map(nsrc).filter(Boolean)}));
   else{const pics=autos.flatMap(a=>a.fotos.map(p=>p.src));list=L('pk').map((k,i)=>({t:k[0],pr:k[1],d:k[2],f:pics.length?[pics[(i*3)%pics.length]]:[]}))}
   $('pk').innerHTML=list.map((k,i)=>`<article data-p="${i}">${k.f.length?`<img class="pkm" src="${esc(k.f[0])}" alt="" loading="lazy">`:''}${k.f.length>1?`<div class="pkt">${k.f.map((f,j)=>`<button type="button" data-src="${esc(f)}" aria-current="${j===0}" aria-label="${esc(L('photo')+' '+(j+1))}"><img src="${esc(f)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}<div><h3>${esc(k.t)}</h3><p>${esc(k.d)}</p>${k.pr?`<span class="disp">${esc(k.pr)}</span>`:''}</div></article>`).join('');
@@ -300,8 +311,16 @@ document.addEventListener('keydown',e=>{
 });
 window.addEventListener('resize',()=>{if(car)reel.scrollLeft=idx*reel.clientWidth});
 window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(autos.some(a=>a.id===id)&&id!==car?.id)pick(id,false)});
+function via(){return (document.querySelector('input[name=via]:checked')||{}).value||'wa'}
+function setSend(){$('fSendBtn').textContent=L(via()==='mail'?'fSendMail':'fSend')}
+$('viaBox').onchange=()=>{setSend();$('msg').textContent=''};
 $('form').addEventListener('submit',e=>{e.preventDefault();
   const t=`${L('waHi')} ${$('f-nombre').value} (${$('f-contacto').value}). ${L('waReason')}: ${$('f-motivo').value}. ${$('f-mensaje').value}`.trim();
+  if(via()==='mail'){
+    const u='mailto:'+MAIL+'?subject='+encodeURIComponent(`${$('f-motivo').value} – ${$('f-nombre').value}`)+'&body='+encodeURIComponent(t);
+    location.href=u;
+    $('msg').innerHTML=L('mailOk').replace('{u}',esc(u)).replaceAll('{m}',MAIL);return;
+  }
   const u='https://wa.me/19562206880?text='+encodeURIComponent(t);let w=null;try{w=window.open(u,'_blank','noopener')}catch(err){}
   if(w)$('msg').textContent=L('waOk');else $('msg').innerHTML=L('waFail').replace('{u}',esc(u));
 });
